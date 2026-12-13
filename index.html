@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aSvIj3+Ufo5z6wL4/em4RnKybfLYIKU+JDl4+OIiagA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-br3r9yG76fhSDSlXU+GP9+bYUWROzt/a6YZ/PCpNR50='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>エコーお手本</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#faf6f1,#1b1816);--panel:light-dark(#ffffff,#25211e);--soft:light-dark(#f6ede5,#2f2925);--ink:light-dark(#2f2723,#f2ece7);--mut:light-dark(#76685f,#b5a89f);--line:light-dark(#eadfd4,#433830);--acc:#d9825b;--acc2:light-dark(#b9603a,#f0a27f);--mk:#3aa7e0;--r:18px;--sh:0 1px 2px light-dark(#5a3f3312,#0006),0 6px 18px light-dark(#5a3f3310,#0004)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f8,#0e1013);--panel:light-dark(#ffffff,#171a1f);--soft:light-dark(#eceff3,#22262c);--ink:light-dark(#0f1419,#f2f4f7);--mut:light-dark(#5b6573,#a3adb9);--line:light-dark(#dce1e7,#2d3239);--acc:#1d6fe0;--acc2:light-dark(#1559c0,#6aa6ff);--mk:#1d6fe0;--r:16px;--sh:0 1px 2px light-dark(#0f141914,#0006),0 6px 18px light-dark(#0f141910,#0004)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","SF Pro Text","Segoe UI","Yu Gothic UI","Meiryo",Roboto,"Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(3.5vw,14px)}
 header{padding-block:clamp(14px,2.2vw,24px) 12px}
 .top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
@@ -29,20 +29,20 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);letter-sp
 .b3:focus-visible{box-shadow:0 0 0 3px var(--acc)}
 .b3 canvas{display:block;width:100%;height:100%}
 #labs{position:absolute;inset:0;pointer-events:none}
-.l3{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:700;background:light-dark(#fffaf5ee,#2a2420ee);color:light-dark(#8a6450,#e9c9b4);padding:1px 9px;border-radius:999px;border:1px solid #c9a089;white-space:nowrap;pointer-events:none}
-.l3.sp{font-size:11px;background:light-dark(#ffffffcc,#2a2420cc);color:light-dark(#9a6a52,#e9c9b4);border:1px dashed #d9a98c;padding:0 6px}
-.l3.s{border-color:transparent;background:transparent;color:#a77f66;font-size:15px}
+.l3{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:700;background:light-dark(#ffffffee,#1b1f25ee);color:light-dark(#1f2933,#e6ebf1);padding:1px 9px;border-radius:999px;border:1px solid #b8c1cc;white-space:nowrap;pointer-events:none}
+.l3.sp{font-size:11px;background:light-dark(#ffffffcc,#1b1f25cc);color:light-dark(#4a5563,#c9d1db);border:1px dashed #b8c1cc;padding:0 6px}
+.l3.s{border-color:transparent;background:transparent;color:light-dark(#5b6573,#a3adb9);font-size:15px}
 .nogl{position:absolute;inset:auto 12px 12px;margin:0;font-size:14px}
-.mini{position:absolute;top:10px;left:10px;width:clamp(132px,32%,210px);pointer-events:none;background:#0d0d0d;border:3px solid #2e2a28;color:#e8e8e8;border-radius:14px;padding:6px 8px 7px;box-shadow:var(--sh);text-align:center;line-height:1.3}
+.mini{position:absolute;top:10px;left:10px;width:clamp(132px,32%,210px);pointer-events:none;background:#0d0d0d;border:3px solid #2a2e34;color:#e8e8e8;border-radius:14px;padding:6px 8px 7px;box-shadow:var(--sh);text-align:center;line-height:1.3}
 .mini svg{width:100%;height:auto;display:block;margin-top:3px}
 .mini b{display:inline-block;font-size:12px;color:#fff;background:var(--acc);border-radius:999px;padding:0 8px;margin-top:2px}
-.mini b.h{background:#d9825b}.mini b.a{background:#4fa98e}
+.mini b.h{background:#1d6fe0}.mini b.a{background:#3d4652}
 .mini span{display:block;font-size:12px;font-weight:700;margin-top:2px}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 2px 0;padding:0;list-style:none;font-size:13px;color:var(--mut)}
 .legend li{background:var(--soft);border-radius:999px;padding:3px 12px}
 .legend b{color:var(--ink)}
-.led{display:inline-block;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #3aa7e0,0 0 7px 3px #7fd0ff;vertical-align:-1px;margin-right:6px;animation:bl 1.2s ease-in-out infinite}
-@keyframes bl{50%{box-shadow:0 0 0 2px #3aa7e0,0 0 2px 0 #7fd0ff}}
+.led{display:inline-block;width:11px;height:11px;border-radius:50%;background:#fffbe6;box-shadow:0 0 0 2px #3d4652,0 0 7px 3px #ffe9a6;vertical-align:-1px;margin-right:6px;animation:bl 1.2s ease-in-out infinite}
+@keyframes bl{50%{box-shadow:0 0 0 2px #3d4652,0 0 1px 0 #ffe9a6}}
 .ind{margin:8px 4px 0;font-size:13px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){.led{animation:none}}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #8b8b8b;background:#fff;vertical-align:-1px;margin-right:4px}
@@ -55,15 +55,14 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);letter-sp
 .flip:disabled{background:var(--soft);color:var(--mut);box-shadow:none;cursor:default}
 .flip:not(:disabled):active{transform:translateY(1px)}
 .side{display:grid;gap:clamp(12px,1.8vw,20px)}
-.mon{background:#0d0d0d;border:8px solid #2e2a28;border-radius:var(--r);padding:10px 10px 8px;color:#e8e8e8;box-shadow:var(--sh)}
+.mon{background:#000;border:8px solid #2a2e34;border-radius:var(--r);padding:10px 10px 8px;color:#e8e8e8;box-shadow:var(--sh)}
 .mhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;align-items:baseline;padding:0 4px 6px;border-bottom:1px solid #2b2b2b}
 .mhead b{font-size:clamp(16px,1.9vw,20px)}
 .mhead span{font-size:12px;color:#a8a8a8}
-.mon svg{width:100%;height:auto;display:block;max-height:42vh}
-.m2{margin-top:12px;border-top:1px solid #2b2b2b;padding-top:8px}
-.m2 b{font-size:clamp(14px,1.5vw,16px)}
+.mon svg{width:100%;height:auto;display:block;max-height:58vh}
+.mhead i{display:block;font-style:normal;font-size:12.5px;color:#a3adb9}
 .st{margin:6px 4px 0;font-size:15px;font-weight:700;min-height:1.6em}
-.st.g{color:#6fe0a4}.st.m{color:#ffd45c}.st.n{color:#ff9a7a}
+.st.g{color:#7cc4ff}.st.m{color:#e6ebf1}.st.n{color:#a3adb9}
 .hint{margin:0 4px;font-size:14px;color:#cfcfcf;min-height:1.5em}
 .lv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 4px 0;font-size:14px;color:#cfcfcf}
 .lv[hidden]{display:none}
@@ -75,7 +74,7 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);letter-sp
 .ttl span{font-size:12px;color:var(--mut)}
 .ttl i{display:inline-block;width:18px;height:9px;border-radius:3px;background:#ffc400a0;border:1.5px dashed #e08a00;vertical-align:0;margin-right:4px}
 .smap svg{width:100%;height:auto;display:block;max-height:34vh}
-.smap .sl{font-size:10.5px;font-weight:700;fill:light-dark(#5a3f33,#f1ebe6)}
+.smap .sl{font-size:10.5px;font-weight:700;fill:light-dark(#1f2933,#eef1f5)}
 #smap-t{font-size:14px;margin:4px 0 0;font-weight:700}
 .views{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
 .vh{font-size:13px;font-weight:700;color:var(--mut)}
@@ -93,7 +92,7 @@ footer{padding-block:18px 28px;font-size:13px;color:var(--mut)}
 footer details{background:var(--soft);border-radius:14px;padding:10px 16px}
 footer summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:28px}
 footer p{margin:6px 0 0;max-width:70em}
-@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.b3{height:56vh}.mon svg{max-height:40vh}.seg button{padding:0 14px}}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.b3{height:56vh}.mon svg{max-height:52vh}.seg button{padding:0 14px}}
 @media(orientation:landscape) and (max-height:540px){
 .wrap{padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
 header{padding-block:8px 4px}
@@ -124,22 +123,22 @@ main{margin-top:8px}
 </head>
 <body>
 <header><div class="wrap top">
-<h1>エコーお手本<small>お手本の位置を押すと、プローブがその場所に動きます</small></h1>
+<h1>エコーお手本<small>位置を押すと、プローブがその場所に動きます</small></h1>
 <div class="sw">
 <div class="seg" role="group" aria-label="体"><button id="sx-f" type="button" aria-pressed="true">女性</button><button id="sx-m" type="button" aria-pressed="false">男性</button></div>
 <div class="seg" role="group" aria-label="プローブ"><button id="md-h" type="button" aria-pressed="true">心臓</button><button id="md-a" type="button" aria-pressed="false">おなか</button></div>
 </div>
 </div>
-<div class="wrap"><div class="views" aria-label="お手本の位置"><span class="vh">お手本の位置</span><div class="chips" id="chips"></div></div></div>
+<div class="wrap"><div class="views" aria-label="位置"><span class="vh">位置</span><div class="chips" id="chips"></div></div></div>
 </header>
 <main><div class="wrap">
 <div class="stage">
 <section class="card body" aria-label="体とプローブ">
-<div class="b3" id="b3" tabindex="0" role="application" aria-label="座った人の3Dイラスト。ドラッグすると体が回ります。プローブは上のお手本の位置のボタンで動きます"><div id="labs"></div><div class="mini" id="mini" aria-hidden="true"></div><p class="nogl" id="nogl" hidden>この端末では3D表示ができません。下の「お手本の位置」のボタンで断面を見られます。</p></div>
+<div class="b3" id="b3" tabindex="0" role="application" aria-label="座った人の3Dイラスト。ドラッグすると体が回ります。プローブは上の「位置」のボタンで動きます"><div id="labs"></div><div class="mini" id="mini" aria-hidden="true"></div><p class="nogl" id="nogl" hidden>この端末では3D表示ができません。上の「位置」のボタンで断面を見られます。</p></div>
 <div class="tools"><div class="clk" id="clock" aria-live="polite"></div><button type="button" class="flip" id="flip">向きを<br>変える</button></div>
 <ul class="legend">
 <li><b>ドラッグ</b>：体が回る</li>
-<li><b>お手本の位置</b>：プローブがそこへ動く</li>
+<li><b>位置</b>：プローブがそこへ動く</li>
 <li><span class="dot"></span><b>白い丸</b>：正しい場所</li>
 <li><span class="led"></span><b>光るライト</b>：マーカー</li>
 <li><b>左上</b>：見本の画面</li>
@@ -149,14 +148,12 @@ main{margin-top:8px}
 </section>
 <div class="side">
 <section class="mon" aria-label="エコー画面">
-<div class="mhead"><b id="vt"></b><span id="vs"></span></div>
+<div class="mhead"><div><b id="vt"></b><i id="vt2"></i></div><span id="vs"></span></div>
 <svg id="scr" viewBox="-50 0 510 372" role="img" aria-label="エコー画面"></svg>
 <p class="st" id="st" aria-live="polite"></p><p class="hint" id="hint"></p>
 <div class="lv" id="lv" hidden>ビームの向き
 <button type="button" data-l="0">大動脈弁</button><button type="button" data-l="1">僧帽弁</button><button type="button" data-l="2">乳頭筋</button>
 </div>
-<div class="mhead m2"><b id="vt2"></b><span>英語の正式名称</span></div>
-<svg id="scr2" viewBox="-50 0 510 372" role="img" aria-label="エコー画面（英語の正式名称）"></svg>
 </section>
 <section class="card smap" aria-label="断面の位置">
 <div class="ttl"><b>どこを切っているか</b><span><i></i>超音波の断面　● プローブ</span></div>
@@ -332,8 +329,8 @@ function smap(){
  const k=MT.v||MT.near,v=V[k],h=v.g==='h',key=k==='psax'?'psax'+lvl:k;
  const on=h?SMH[key]:v.o,op=id=>on.includes(id)?1:.28;
  const sh=(id,s,tx)=>`<g opacity="${op(id)}">${s.replace(/F/g,SMC[id])}${tx?`<text x="${tx[0]}" y="${tx[1]}" class="sl">${tx[2]}</text>`:''}</g>`;
- const pth=(id,d,tx)=>sh(id,`<path d="${d}" fill="F" stroke="#9a6f5c" stroke-width="1.3"/>`,tx);
- const tube=(id,d,w,tx)=>sh(id,`<path d="${d}" fill="none" stroke="#9a6f5c" stroke-width="${w+2.6}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="F" stroke-width="${w}" stroke-linecap="round"/>`,tx);
+ const pth=(id,d,tx)=>sh(id,`<path d="${d}" fill="F" stroke="#5b6573" stroke-width="1.3"/>`,tx);
+ const tube=(id,d,w,tx)=>sh(id,`<path d="${d}" fill="none" stroke="#5b6573" stroke-width="${w+2.6}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="F" stroke-width="${w}" stroke-linecap="round"/>`,tx);
  let s='',cut='',pr=null;
  const band=(x1,y1,x2,y2,dim)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffc400" stroke-opacity="${dim?.18:.5}" stroke-width="12" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e08a00" stroke-width="${dim?1.2:2.4}" stroke-dasharray="${dim?'3 4':'7 4'}"/>`;
  const fan=(x,y,ang,ha,len)=>{const a1=(ang-ha)*Math.PI/180,a2=(ang+ha)*Math.PI/180,p=(a)=>`${(x+Math.cos(a)*len).toFixed(1)},${(y+Math.sin(a)*len).toFixed(1)}`;
@@ -351,7 +348,7 @@ function smap(){
   else if(k==='a4c'){cut=fan(234,180,-125,30,160);pr=[234,180]}
   else if(k==='a2c'){cut=fan(234,180,-117,14,150);pr=[234,180]}
  }else{
-  s=`<path d="M40,0 L40,200 M260,0 L260,200" stroke="#cdb7a6" stroke-width="2"/><path d="M46,58 Q150,108 254,58" fill="none" stroke="#cdb7a6" stroke-width="2" stroke-dasharray="5 4"/>`
+  s=`<path d="M40,0 L40,200 M260,0 L260,200" stroke="#b8c1cc" stroke-width="2"/><path d="M46,58 Q150,108 254,58" fill="none" stroke="#b8c1cc" stroke-width="2" stroke-dasharray="5 4"/>`
    +pth('kidR','M86,112 Q100,108 106,124 Q110,146 100,158 Q86,160 82,140 Q80,120 86,112Z',[60,176,'右腎'])
    +pth('kidL','M204,104 Q218,100 222,118 Q224,140 212,148 Q200,148 198,128 Q198,110 204,104Z',[214,168,'左腎'])
    +pth('spl','M236,60 Q256,58 260,78 Q258,98 244,100 Q236,84 236,60Z',[242,52,'脾臓'])
@@ -363,11 +360,11 @@ function smap(){
    +tube('sv','M232,96 Q190,106 150,114',4)
    +pth('panc','M118,114 Q130,106 150,110 Q196,104 236,92 Q240,100 234,104 Q196,118 150,124 Q132,132 118,128 Q112,120 118,114Z',[190,132,'膵臓'])
    +tube('pv','M150,114 Q130,100 110,84 M120,92 Q118,74 128,66',6,[122,58,'門脈']);
-  if(on.includes('heart'))s=`<g><path d="M120,0 Q150,18 190,0Z" fill="#f6b9b2" stroke="#9a6f5c"/><text x="196" y="12" class="sl">心臓</text></g>`+s;
+  if(on.includes('heart'))s=`<g><path d="M120,0 Q150,18 190,0Z" fill="#f6b9b2" stroke="#5b6573"/><text x="196" y="12" class="sl">心臓</text></g>`+s;
   const L={aorta:[162,18,162,150,162,34],ivcL:[136,24,136,150,136,40],pv:[56,74,236,74,136,74],panc:[56,114,248,114,150,114],rk:[54,58,116,166,62,72],lk:[268,52,202,152,262,62]}[k];
   if(L){cut=band(L[0],L[1],L[2],L[3]);pr=[L[4],L[5]]}
  }
- const pm=pr?`<g transform="translate(${pr[0]},${pr[1]})"><circle r="6.5" fill="${h?'#f5a9b8':'#9fd8c6'}" stroke="#7a5446" stroke-width="1.6"/><circle r="2" fill="#7a5446"/></g>`:'';
+ const pm=pr?`<g transform="translate(${pr[0]},${pr[1]})"><circle r="6.5" fill="${h?'#f7f9fb':'#dfe4ea'}" stroke="#1d6fe0" stroke-width="2"/><circle r="2" fill="#1d6fe0"/></g>`:'';
  $('smap').innerHTML=s+cut+pm;
 
  const NJ={lv:'左室',rv:'右室',ra:'右房',la:'左房',aorta:'大動脈',pa:'肺動脈',heart:'心臓',liver:'肝臓',gb:'胆のう',stom:'胃',spl:'脾臓',kidR:'右腎',kidL:'左腎',ivc:'下大静脈',pv:'門脈',sv:'脾静脈',panc:'膵臓'};
@@ -422,24 +419,38 @@ function screen(sm){
  const er=ok?`rotate(${MT.rot.toFixed(1)} 200 ${top}) translate(${MT.dx.toFixed(1)} 0)`:'';
  const tfs=`translate(0 ${dy}) translate(200 ${top}) scale(${k}) translate(-200 ${-top})`;
  const fade=ok?Math.min(1,(1-MT.q)*1.2):0;
- const labs=en=>{let lab='';if(ok&&MT.q>=.6)dr.L.forEach(l=>{const [t,ax0,ay0,tx0,ty0]=l;const [ax,ay]=mp(ax0,ay0);if(!inside(ax,ay,c))return;
-  const tx=tx0===undefined?undefined:Math.min(372,Math.max(28,mp(tx0,ty0)[0])),ty=tx0===undefined?undefined:Math.min(360,Math.max(30,mp(tx0,ty0)[1])),X=tx??ax,Y=ty??ay;
-  if(tx!==undefined)lab+=`<line x1="${X}" y1="${Y}" x2="${ax}" y2="${ay}" stroke="#ffd400" stroke-width="1.4"/><circle cx="${ax}" cy="${ay}" r="3" fill="#ffd400"/>`;
-  if(en){const nm=enName(t),w=nm.split(' ');let ln=[nm];if(nm.length>24){let h=0,c=0;for(let i=0;i<w.length;i++){c+=w[i].length+1;if(c>=nm.length/2){h=i+1;break}}ln=[w.slice(0,h).join(' '),w.slice(h).join(' ')]}
-   lab+=`<text x="${X}" y="${Y+5-(ln.length-1)*8}" font-size="14" font-weight="700" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke" text-anchor="middle">${ln.map((q,i)=>`<tspan x="${X}" dy="${i?16:0}">${q}</tspan>`).join('')}</text>`}
-  else{const [jp,e]=t.split('|');lab+=`<text x="${X}" y="${Y+5}" font-size="15" font-weight="700" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke" text-anchor="middle">${jp}</text>`+(e?`<text x="${X}" y="${Y+20}" font-size="11" fill="#ffe7a3" stroke="#000" stroke-width="3" paint-order="stroke" text-anchor="middle">${e}</text>`:'')}});return lab};
+ const tw=(q,f)=>[...q].reduce((a,ch)=>a+(ch.charCodeAt(0)>255?f:f*.58),0);
+ const wrapEn=nm=>{if(nm.length<=20)return[nm];const w=nm.split(' ');let c2=0,h=1;for(let i=0;i<w.length;i++){c2+=w[i].length+1;if(c2>=nm.length/2){h=i+1;break}}return[w.slice(0,h).join(' '),w.slice(h).join(' ')].filter(Boolean)};
+ const labs=()=>{if(!(ok&&MT.q>=.6))return'';const B=[];
+  dr.L.forEach(l=>{const [t,ax0,ay0,tx0,ty0]=l;const [ax,ay]=mp(ax0,ay0);if(!inside(ax,ay,c))return;
+   const jp=t.split('|')[0],el=wrapEn(enName(t)),w=Math.max(tw(jp,15),...el.map(q=>tw(q,11.5)))+8,h=19+el.length*14;
+   const [x,y]=tx0===undefined?[ax,ay]:mp(tx0,ty0);B.push({jp,el,ax,ay,x,y,w,h})});
+  const X0=-46,X1=436,Y0=26,Y1=364,cl=b=>{b.x=Math.min(X1-b.w/2,Math.max(X0+b.w/2,b.x));b.y=Math.min(Y1-b.h/2,Math.max(Y0+b.h/2,b.y))};
+  B.forEach(cl);
+  for(let it=0;it<150;it++){let mv=0;
+   for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],ox=(a.w+b.w)/2+4-Math.abs(a.x-b.x),oy=(a.h+b.h)/2+3-Math.abs(a.y-b.y);
+    if(ox>0&&oy>0){mv=1;if(oy<=ox*1.5){const sg=a.y<=b.y?-1:1;a.y+=sg*(oy/2+.5);b.y-=sg*(oy/2+.5)}else{const sg=a.x<=b.x?-1:1;a.x+=sg*(ox/2+.5);b.x-=sg*(ox/2+.5)}}}
+   for(const a of B)for(const b of B){if(a===b)continue;const ox=a.w/2+4-Math.abs(a.x-b.ax),oy=a.h/2+4-Math.abs(a.y-b.ay);if(ox>0&&oy>0){mv=1;a.y+=(a.y<=b.ay?-1:1)*Math.min(oy,4)}}
+   B.forEach(cl);if(!mv)break}
+  let lab='';
+  for(const b of B){const ex=Math.max(b.x-b.w/2,Math.min(b.x+b.w/2,b.ax)),ey=Math.max(b.y-b.h/2,Math.min(b.y+b.h/2,b.ay));
+   if(Math.hypot(ex-b.ax,ey-b.ay)>3)lab+=`<line x1="${ex.toFixed(1)}" y1="${ey.toFixed(1)}" x2="${b.ax.toFixed(1)}" y2="${b.ay.toFixed(1)}" stroke="#7cc4ff" stroke-width="1.4"/><circle cx="${b.ax.toFixed(1)}" cy="${b.ay.toFixed(1)}" r="3" fill="#7cc4ff"/>`}
+  for(const b of B){const t0=b.y-b.h/2;
+   lab+=`<text x="${b.x.toFixed(1)}" y="${(t0+15).toFixed(1)}" font-size="15" font-weight="700" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke" text-anchor="middle">${b.jp}</text>`+
+   `<text font-size="11.5" fill="#d3deea" stroke="#000" stroke-width="3" paint-order="stroke" text-anchor="middle">${b.el.map((q,i)=>`<tspan x="${b.x.toFixed(1)}" y="${(t0+29+i*14).toFixed(1)}">${q}</tspan>`).join('')}</text>`}
+  return lab};
  const dep=ok?v.d:(c?16:15);
  let tk='';for(let n=1;n<=dep;n++){const y=top+340*n/dep;tk+=`<line x1="${n%5?448:442}" y1="${y}" x2="454" y2="${y}" stroke="#888" stroke-width="1.5"/>`;if(n%5===0)tk+=`<text x="440" y="${y+4}" font-size="12" fill="#999" text-anchor="end">${n}</text>`}
- const sides=en=>{if(!ok)return['',''];const m={'足側':'Caudal','頭側':'Cranial','被験者の右':'Patient right','被験者の左':'Patient left','心尖部側':'Apex side','心基部側':'Base side'};return en?[m[v.lt]||v.lt,(m[v.rt]||v.rt)+' ●']:[v.lt,v.rt+' ●']};
- const mk=(en,x)=>{const [lt,rt]=sides(en);return `<defs><clipPath id="cp${x}"><path d="${fan}"/></clipPath>
+ const sides=()=>ok?[v.lt,v.rt+' ●']:['',''];
+ const mk=x=>{const [lt,rt]=sides();return `<defs><clipPath id="cp${x}"><path d="${fan}"/></clipPath>
  <filter id="sp${x}" filterUnits="userSpaceOnUse" x="-50" y="0" width="510" height="372"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComposite in="SourceGraphic" in2="g" operator="arithmetic" k1="1.5" k2=".28" k3="0" k4="0"/></filter>
  <linearGradient id="tg${x}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
  <g clip-path="url(#cp${x})"><g filter="url(#sp${x})"><rect x="-60" y="-80" width="540" height="480" fill="${dr.bg}"/><g transform="${er}"><g transform="${tfs}">${dr.s}</g></g><rect x="-60" y="-80" width="540" height="480" fill="${dr.bg}" opacity="${fade.toFixed(2)}"/></g><path d="${fan}" fill="url(#tg${x})"/></g>
  <path d="${fan}" fill="none" stroke="#2c2c2c" stroke-width="1.5"/>${tk}
  <text x="-44" y="18" font-size="13" fill="#bdbdbd">${lt}</text><text x="456" y="18" font-size="13" fill="#bdbdbd" text-anchor="end">${rt}</text>
- <text x="456" y="368" font-size="12" fill="#888" text-anchor="end">cm</text><g transform="${er}">${sm?'':labs(en)}</g>`};
- if(sm)return mk(false,'s');
- scr.innerHTML=mk(false,'');$('scr2').innerHTML=mk(true,'2');
+ <text x="456" y="368" font-size="12" fill="#888" text-anchor="end">cm</text><g transform="${er}">${sm?'':labs()}</g>`};
+ if(sm)return mk('s');
+ scr.innerHTML=mk('');
  $('vt').textContent=ok&&MT.q>=.3?v.n+(MT.v==='psax'?'（'+PSN[lvl]+'）':''):'さがしています';
  $('vs').textContent='今の画面・'+(c?'コンベックス':'セクタ')+'・深さ '+dep+' cm';
  $('vt2').textContent=ok&&MT.q>=.3?(VEN[MT.v]+(MT.v==='psax'?' ('+PSE[lvl]+')':'')):'Searching';
@@ -514,7 +525,7 @@ function build(){
  const flat=c=>new T.MeshBasicMaterial({color:c});
  const olm=(c,t=.45)=>{const m=new T.MeshBasicMaterial({color:c,side:T.BackSide});m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','vec4 mvPosition=modelViewMatrix*vec4(transformed,1.0);mvPosition.xyz+=normalize(normalMatrix*normal)*'+t.toFixed(2)+';gl_Position=projectionMatrix*mvPosition;')};m.customProgramCacheKey=()=>'ol'+t;return m};
  S3.olm=olm;
- const BR=0xb48a6e,BO=0x8c5f48,SK=flat(0xf9dcc6),SKO=olm(BO,.85),PA=flat(0xc9d3e0),PAO=olm(0x6f7f95,.75),ST=flat(0xe2c9ab),STO=olm(0x8c6f55,.7),SH=flat(0x9c8676),SHO=olm(0x5e4a3e,.7);
+ const BR=0xb48a6e,BO=0x8c5f48,SK=flat(0xf9dcc6),SKO=olm(BO,.85),PA=flat(0xc9d3e0),PAO=olm(0x6f7f95,.75),ST=flat(0xd5dbe2),STO=olm(0x6f7a86,.7),SH=flat(0x8a939e),SHO=olm(0x4a5563,.7);
  const add=(geo,m,o,pos,sc,rot)=>{const a=new T.Mesh(geo,m);if(pos)a.position.set(...pos);if(sc)a.scale.set(...sc);if(rot)a.rotation.set(...rot);g.add(a);
   if(o){const b=new T.Mesh(geo,o);b.position.copy(a.position);b.scale.copy(a.scale);b.rotation.copy(a.rotation);g.add(b);a.userData.hull=b}return a};
  const SPH=new T.SphereGeometry(1,32,20);
@@ -577,7 +588,7 @@ function build(){
  org('heart',sweep([[3.6,39.4,3.6],[4.8,43,2.6],[3.4,45.2,.4]],()=>1),0xe2707e);
  S3.O=O;S3.lungs=lungs;
  const dots={};for(const k in SPD){const [y,deg]=SPD[k],a=deg*Math.PI/180,r=rad(y)+.25,p=new T.Vector3(r*Math.sin(a),y,ZS*r*Math.cos(a)),n=new T.Vector3(Math.sin(a),0,Math.cos(a)/ZS).normalize();
-  const d=new T.Mesh(new T.CircleGeometry(1.1,20),new T.MeshBasicMaterial({color:0xffffff,transparent:true}));const ring=new T.Mesh(new T.RingGeometry(1.1,1.7,24),new T.MeshBasicMaterial({color:0xd9825b,transparent:true}));d.renderOrder=ring.renderOrder=90;
+  const d=new T.Mesh(new T.CircleGeometry(1.1,20),new T.MeshBasicMaterial({color:0xffffff,transparent:true}));const ring=new T.Mesh(new T.RingGeometry(1.1,1.7,24),new T.MeshBasicMaterial({color:0x1d6fe0,transparent:true}));d.renderOrder=ring.renderOrder=90;
   for(const o of [d,ring]){o.position.copy(p).addScaledVector(n,.15);o.lookAt(p.clone().add(n.clone().multiplyScalar(5)));g.add(o)}dots[k]=[d,ring]}
  S3.dots=dots;
  const pr=new T.Group();g.add(pr);S3.probe=pr;
@@ -593,27 +604,27 @@ function setProbe(){
  m.addScaledVector(b,-m.dot(b)).normalize();
  const Yp=b.clone().negate(),Z=new T.Vector3().crossVectors(m,Yp);
  pr.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(m,Yp,Z));pr.position.copy(p);
- const mat=c=>new T.MeshBasicMaterial({color:c,transparent:true}),ol=()=>{const o=S3.olm(0x8a6450,.3);o.transparent=true;return o};
+ const mat=c=>new T.MeshBasicMaterial({color:c,transparent:true}),ol=()=>{const o=S3.olm(0x4a5563,.3);o.transparent=true;return o};
  const part=(geo,col,pos,sc,out=true)=>{const a=new T.Mesh(geo,mat(col));a.position.set(...pos);if(sc)a.scale.set(...sc);a.renderOrder=81;pr.add(a);
   if(out){const h=new T.Mesh(geo,ol());h.position.copy(a.position);h.scale.copy(a.scale);h.renderOrder=80;pr.add(h)}return a};
- const SP=new T.SphereGeometry(1,28,18),body=c?0x9fd8c6:0xf5a9b8,sx=c?1.9:1;
- part(new T.CylinderGeometry(1,1,1,28),0x7a6a64,[0,.55,0],[1.7*sx,1.1,1.25]);
- part(SP,0x7a6a64,[0,.25,0],[1.7*sx,.45,1.25],false);
+ const SP=new T.SphereGeometry(1,28,18),body=c?0xdfe4ea:0xf7f9fb,sx=c?1.9:1;
+ part(new T.CylinderGeometry(1,1,1,28),0x3d4652,[0,.55,0],[1.7*sx,1.1,1.25]);
+ part(SP,0x3d4652,[0,.25,0],[1.7*sx,.45,1.25],false);
  part(new T.CylinderGeometry(1,1,1,28),body,[0,4,0],[2*sx,6,1.6]);
  part(SP,body,[0,7,0],[2*sx,1.4,1.6]);
  part(new T.CylinderGeometry(1,1,1,16),0xc9b2a6,[0,8.8,0],[.55,2.2,.55]);
  for(const z of [1,-1]){
-  for(const x of [-.7,.7])part(SP,0x4a3b35,[x*sx,5.2,z*1.55],[.28,.36,.12],false);
-  for(const x of [-1.35,1.35])part(SP,0xff8aa0,[x*sx,4.5,z*1.52],[.38,.22,.1],false);
-  const sm=new T.Mesh(new T.TorusGeometry(.45,.09,6,16,Math.PI),mat(0x4a3b35));sm.position.set(0,4.6,z*1.58);sm.rotation.set(0,z>0?0:Math.PI,Math.PI);sm.renderOrder=82;pr.add(sm);
+  for(const x of [-.7,.7])part(SP,0x1f2933,[x*sx,5.2,z*1.55],[.28,.36,.12],false);
+  for(const x of [-1.35,1.35])part(SP,0xc5d3e3,[x*sx,4.5,z*1.52],[.38,.22,.1],false);
+  const sm=new T.Mesh(new T.TorusGeometry(.45,.09,6,16,Math.PI),mat(0x1f2933));sm.position.set(0,4.6,z*1.58);sm.rotation.set(0,z>0?0:Math.PI,Math.PI);sm.renderOrder=82;pr.add(sm);
  }
  {const lp=c?[2*sx+.3,3.4,0]:[2.25,3.4,0];
-  part(SP,0x3aa7e0,lp,[.55,.55,.55]);
-  const hm=new T.MeshBasicMaterial({color:0x6ccbff,transparent:true,opacity:.4,depthWrite:false});
+  part(SP,0x2a3038,lp,[.55,.55,.55]);
+  const hm=new T.MeshBasicMaterial({color:0xffeeb0,transparent:true,opacity:.4,depthWrite:false});
   const gl=new T.Mesh(SP,hm);gl.position.set(...lp);gl.renderOrder=83;pr.add(gl);
-  const co=new T.Mesh(SP,new T.MeshBasicMaterial({color:0xffffff}));co.position.set(lp[0]+.14,lp[1],0);co.scale.setScalar(.42);co.renderOrder=85;pr.add(co);
+  const co=new T.Mesh(SP,new T.MeshBasicMaterial({color:0xfffbe6}));co.position.set(lp[0]+.14,lp[1],0);co.scale.setScalar(.42);co.renderOrder=85;pr.add(co);
   S3.led={hm,gl};blinkSet(performance.now())}
- const cb=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(0,9.6,0),new T.Vector3(0,13,0),new T.Vector3(2,16,1),new T.Vector3(5,18,3)]),20,.35,8),mat(0x9a8a82));cb.renderOrder=80;pr.add(cb);
+ const cb=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(0,9.6,0),new T.Vector3(0,13,0),new T.Vector3(2,16,1),new T.Vector3(5,18,3)]),20,.35,8),mat(0x8a939e));cb.renderOrder=80;pr.add(cb);
  const fm=new T.MeshBasicMaterial({color:0xffc400,transparent:true,opacity:.42,side:T.DoubleSide,depthTest:false,depthWrite:false});
  const d=MT.v?V[MT.v].d:(c?16:15);let fan;
  if(c){const r0=4,h=30*Math.PI/180;fan=new T.Mesh(new T.RingGeometry(r0,r0+d,40,1,-Math.PI/2-h,2*h),fm);fan.position.y=r0}
@@ -643,7 +654,7 @@ function sample(){const k=MT.near,s0=MT;MT=Object.assign({},s0,{v:k,q:1,rot:0,dx
 function clockPanel(){const a=PS.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),h=clk(PS.a);let t='';
  for(let i=0;i<12;i++){const q=i*Math.PI/6,r1=i%3?33:30;t+=`<line x1="${(50+Math.sin(q)*r1).toFixed(1)}" y1="${(50-Math.cos(q)*r1).toFixed(1)}" x2="${(50+Math.sin(q)*36).toFixed(1)}" y2="${(50-Math.cos(q)*36).toFixed(1)}" stroke="#8a6450" stroke-width="${i%3?1.5:2.5}"/>`}
  for(const [n,q] of [['12',0],['3',90],['6',180],['9',270]]){const r=q*Math.PI/180;t+=`<text x="${(50+Math.sin(r)*22).toFixed(1)}" y="${(54-Math.cos(r)*22).toFixed(1)}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">${n}</text>`}
- $('clock').innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>${t}<line x1="50" y1="50" x2="${(50+x*30).toFixed(1)}" y2="${(50+y*30).toFixed(1)}" stroke="#3aa7e0" stroke-width="4.5" stroke-linecap="round"/><circle cx="${(50+x*30).toFixed(1)}" cy="${(50+y*30).toFixed(1)}" r="5" fill="#bfe6fb" stroke="#3aa7e0" stroke-width="2"/><circle cx="50" cy="50" r="3" fill="#8a6450"/></svg><div>マーカー <b>${h}時</b> の方向<br><small>${cdeg(PS.a)}</small><br><small>12時＝頭側　3時＝被験者の左</small></div>`}
+ $('clock').innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>${t}<line x1="50" y1="50" x2="${(50+x*30).toFixed(1)}" y2="${(50+y*30).toFixed(1)}" stroke="#3aa7e0" stroke-width="4.5" stroke-linecap="round"/><circle cx="${(50+x*30).toFixed(1)}" cy="${(50+y*30).toFixed(1)}" r="5" fill="#bfe6fb" stroke="#3aa7e0" stroke-width="2"/><circle cx="50" cy="50" r="3" fill="#4a5563"/></svg><div>マーカー <b>${h}時</b> の方向<br><small>${cdeg(PS.a)}</small><br><small>12時＝頭側　3時＝被験者の左</small></div>`}
 function sortO(){const cp=S3.camera.position,a=[],on=S3.on||[];
  for(const id in S3.O)for(const m of S3.O[id]){const w=S3.g.localToWorld(m.userData.c.clone());a.push([w.distanceTo(cp)+(id==='lung'?6:0)-(on.includes(id)?200:0),m])}
  a.sort((x,y)=>y[0]-x[0]).forEach(([d,m],i)=>{m.userData.hull.renderOrder=10+i*2;m.renderOrder=11+i*2})}
