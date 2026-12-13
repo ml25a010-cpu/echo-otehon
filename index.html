@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uWplGVdG2KAt3S9e5v+4I6lIOuqsjdyo2Bg/Bor0V5k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-frgXCqd8EpKfVA+xehPmYwEnVpbE2VEnfPX0VywoU64='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>エコーお手本</title>
 <style>
@@ -450,7 +450,7 @@ function seen(){
  const mp=(x,y)=>[200+(x-200)*kk,top+(y-top)*kk+dy];
  const cy=c?194:178,hw=c?246:219,hh=c?170:170,rot=sv.r%180!==0,W=rot?hh:hw,H=rot?hw:hh;
  const pw=78,ph=30,vb=[200-W-pw,cy-H-ph,2*(W+pw),2*(H+ph)];
- const base=c?'#efd9cc':'#f3e2d8',flu=c?'#9fb2e0':'#ec9a95';
+ const base=c?'#efd9cc':'#f0d2c8',flu=c?'#9fb2e0':'#ec9a95';
  const tfs=`translate(0 ${dy}) translate(200 ${top}) scale(${kk}) translate(-200 ${-top})`;
  const skin=c?(()=>{const o=[200,-196],h=32*Math.PI/180,sn=Math.sin(h),cs=Math.cos(h),pt=r=>[(o[0]-r*sn).toFixed(1),(o[1]+r*cs).toFixed(1),(o[0]+r*sn).toFixed(1)],
   b=(r1,r2,f)=>{const[a,y,bb]=pt(r1),[a2,y2,b2]=pt(r2);return`<path d="M${a},${y} A${r1} ${r1} 0 0 0 ${bb},${y} L${b2},${y2} A${r2} ${r2} 0 0 1 ${a2},${y2} Z" fill="${f}" stroke="${SOL}" stroke-width="1"/>`};
@@ -485,10 +485,10 @@ function seen(){
  // 文字
  const R=-sv.r*Math.PI/180,rp=(x,y)=>{const dx=x-200,dy2=y-cy;return[200+dx*Math.cos(R)-dy2*Math.sin(R),cy+dx*Math.sin(R)+dy2*Math.cos(R)]};
  const tw=q=>[...q].reduce((s,ch)=>s+(ch.charCodeAt(0)>255?15:9),0);
- const B=[];for(const l of dr.L){const [ax0,ay0]=mp(l[1],l[2]);if(!inside(ax0,ay0,c))continue;const [ax,ay]=rp(ax0,ay0),t=l[0].split('|')[0];B.push({t,ax,ay,x:ax,y:ay,w:tw(t)+10,h:22})}
- for(let it=0;it<120;it++){let mv=0;for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],ox=(a.w+b.w)/2+3-Math.abs(a.x-b.x),oy=(a.h+b.h)/2+2-Math.abs(a.y-b.y);
+ const B=[];for(const l of dr.L){const [ax0,ay0]=mp(l[1],l[2]);if(!inside(ax0,ay0,c))continue;const [ax,ay]=rp(ax0,ay0),t=l[0].split('|')[0];B.push({t,ax,ay,x:ax,y:ay-16,w:tw(t)+10,h:22})}
+ for(let it=0;it<160;it++){let mv=0;for(const a of B)for(const b of B){const ox=a.w/2+3-Math.abs(a.x-b.ax),oy=a.h/2+3-Math.abs(a.y-b.ay);if(ox>0&&oy>0){mv=1;a.y+=(a.y<=b.ay?-1:1)*Math.min(oy,3)}}for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],ox=(a.w+b.w)/2+3-Math.abs(a.x-b.x),oy=(a.h+b.h)/2+2-Math.abs(a.y-b.y);
   if(ox>0&&oy>0){mv=1;if(oy<=ox){const s=a.y<=b.y?-1:1;a.y+=s*(oy/2+.5);b.y-=s*(oy/2+.5)}else{const s=a.x<=b.x?-1:1;a.x+=s*(ox/2+.5);b.x-=s*(ox/2+.5)}}}if(!mv)break}
- let s='';for(const b of B){if(Math.hypot(b.x-b.ax,b.y-b.ay)>6)s+=`<line x1="${b.x.toFixed(1)}" y1="${b.y.toFixed(1)}" x2="${b.ax.toFixed(1)}" y2="${b.ay.toFixed(1)}" stroke="#5b4a42" stroke-width="1.2"/><circle cx="${b.ax.toFixed(1)}" cy="${b.ay.toFixed(1)}" r="2.6" fill="#5b4a42"/>`}
+ let s='';for(const b of B){const ey=b.y+(b.ay>b.y?8:-8);if(Math.hypot(b.x-b.ax,b.y-b.ay)>12)s+=`<line x1="${b.x.toFixed(1)}" y1="${ey.toFixed(1)}" x2="${b.ax.toFixed(1)}" y2="${b.ay.toFixed(1)}" stroke="#5b4a42" stroke-width="1.2"/>`;s+=`<circle cx="${b.ax.toFixed(1)}" cy="${b.ay.toFixed(1)}" r="3" fill="#5b4a42" stroke="#fffdf9" stroke-width="1.2"/>`}
  for(const b of B)s+=`<text x="${b.x.toFixed(1)}" y="${(b.y+5).toFixed(1)}" class="snt" text-anchor="middle">${b.t}</text>`;
  const [tl,rl,bl,ll]=sv.s,pill=(x,y,t)=>{const w=tw(t)+18;return`<rect x="${(x-w/2).toFixed(1)}" y="${(y-13).toFixed(1)}" width="${w}" height="26" rx="13" class="snp"/><text x="${x}" y="${y+5}" class="snd" text-anchor="middle">${t}</text>`};
  s+=pill(200,cy-H-ph/2+2,tl)+pill(200,cy+H+ph/2-2,bl)+pill(200-W-pw/2,cy,ll)+pill(200+W+pw/2,cy,rl);
