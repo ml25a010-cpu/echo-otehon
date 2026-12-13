@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gFxFNKDHgyeM9IU3RAGjDfO6KKcR3U6cutKPEUFhTC0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-7zdVK+mF9gfWgi5w4MRMK7MtfaZgBiyAj/poHHtIiu4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>エコーお手本</title>
 <style>
@@ -222,8 +222,8 @@ P('M300,104 Q360,96 450,100',0,W,3)+P('M300,164 Q370,158 450,156',0,W,3)+
 P('M304,110 L318,130 M304,158 L318,134',0,W,3)+
 E(362,214,62,44,F)+
 P('M298,168 L248,190',0,W,4)+P('M302,238 L262,214',0,W,4)+
-`<path d="M-40,264 Q150,264 300,266 Q370,272 460,270 L460,420 L-40,420 Z" fill="rgba(0,0,0,.5)"/>`+
-P('M-40,262 Q150,262 300,264 Q370,270 460,268',0,'#ececec',5)+
+`<path d="M-200,264 Q150,264 300,266 Q370,272 620,270 L620,440 L-200,440 Z" fill="rgba(0,0,0,.5)"/>`+
+P('M-200,262 Q150,262 300,264 Q370,270 620,268',0,'#ececec',5)+
 C(300,290,15,F,W,2),
 L:[['右室|Right ventricle',170,96],['心室中隔|Septal wall',130,128],['左室|Left ventricle',130,186],['左室後壁|LV posterior wall',130,246],['大動脈|Aorta',390,130],['大動脈弁|Aortic valve',310,132,320,186],['左房|Left atrium',362,216],['僧帽弁|Mitral valve',262,200,220,198]]})},
 psax:{tf:[1,20],o:['heart'],g:'h',n:'傍胸骨左縁 短軸像',p:'s',sp:'ps',a:-30,d:15,lt:'被験者の右',rt:'被験者の左',lv:1,
@@ -281,14 +281,14 @@ draw:()=>({bg:'#555',s:
 P('M-60,20 L292,20 Q304,62 284,102 Q250,150 190,170 Q110,192 -60,204 Z','#7a7a7a')+
 DOT([[40,80,6],[110,120,5],[190,60,7],[230,120,4],[20,150,5]])+
 P('M292,20 Q304,62 284,102 Q250,150 190,170',0,'#d2d2d2',3)+
-E(352,104,60,58,'#1e1e1e',0,'#dcdcdc',3)+
+E(346,104,60,58,'#5a5a5a',0,'#dcdcdc',3)+E(352,110,36,34,'#111')+
 P('M-60,232 Q200,226 460,214 L460,248 Q200,262 -60,268 Z',F)+
 P('M-60,232 Q200,226 460,214',0,W,3)+P('M-60,268 Q200,262 460,248',0,W,3)+
 VS('M272,226 Q268,198 290,184 M290,184 L316,178 M290,184 L284,166',8)+
 VS('M236,228 Q230,206 200,202 Q120,200 40,208',7)+
 P('M-60,304 Q10,312 56,306 M76,306 Q136,316 188,309 M208,311 Q268,321 328,316 M348,317 Q400,325 460,321',0,B,7)+
 SH('M-60,316 L460,322 L460,400 L-60,400 Z'),
-L:[['肝臓|Liver',130,96],['心臓|Cardio',352,104],['腹腔動脈|Celiac artery',300,181,370,150],['上腸間膜動脈|Superior mesenteric artery',120,204,120,165],['大動脈|Aorta',90,250]]})},
+L:[['肝臓|Liver',130,96],['心臓|Cardio',332,112],['腹腔動脈|Celiac artery',300,181,370,150],['上腸間膜動脈|Superior mesenteric artery',120,204,120,165],['大動脈|Aorta',90,250]]})},
 ivcL:{tf:[1,0],o:['ivc','liver','hv'],g:'a',n:'心窩部 縦（下大静脈）',p:'c',sp:'epr',a:-90,d:16,lt:'足側',rt:'頭側',
 how:'みぞおちの正中より少し右に縦に当てます。',
 see:'肝臓の奥を下大静脈が横に走り、そこへ肝静脈が合流します。',
@@ -481,9 +481,9 @@ function screen(sm){
  const sides=()=>ok?[v.lt,v.rt+' ●']:['',''];
  const mk=x=>{const [lt,rt]=sides();return `<defs><clipPath id="cp${x}"><path d="${fan}"/></clipPath>
  <filter id="sp${x}" filterUnits="userSpaceOnUse" x="-50" y="0" width="510" height="372" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/>
- <feTurbulence type="fractalNoise" baseFrequency=".2 .6" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" values="2.4 0 0 0 -.72 2.4 0 0 0 -.72 2.4 0 0 0 -.72 0 0 0 0 1" result="g"/>
+ <feTurbulence type="fractalNoise" baseFrequency=".2 .6" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" values="2 0 0 0 -.52 2 0 0 0 -.52 2 0 0 0 -.52 0 0 0 0 1" result="g"/>
  <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="2" seed="3" result="w"/><feColorMatrix in="w" values="1.1 0 0 0 .3 1.1 0 0 0 .3 1.1 0 0 0 .3 0 0 0 0 1" result="lf"/>
- <feComposite in="g" in2="lf" operator="arithmetic" k1="1" result="gl"/><feComposite in="b" in2="gl" operator="arithmetic" k1="1.9" k2=".12"/></filter>
+ <feComposite in="g" in2="lf" operator="arithmetic" k1="1" result="gl"/><feComposite in="b" in2="gl" operator="arithmetic" k1="1.6" k2=".22"/></filter>
  <linearGradient id="tg${x}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
  <g clip-path="url(#cp${x})"><g filter="url(#sp${x})"><rect x="-60" y="-80" width="540" height="480" fill="${dr.bg}"/><g transform="${er}"><g transform="${tfs}">${dr.s}</g></g><rect x="-60" y="-80" width="540" height="480" fill="${dr.bg}" opacity="${fade.toFixed(2)}"/>${nf(c)}</g><path d="${fan}" fill="url(#tg${x})"/></g>
  <path d="${fan}" fill="none" stroke="#2c2c2c" stroke-width="1.5"/>${tk}
