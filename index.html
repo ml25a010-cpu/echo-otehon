@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-E5n3binvjBu9svC9bey9YuEsvWXiHzTMU4LsP4XKpPQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uWplGVdG2KAt3S9e5v+4I6lIOuqsjdyo2Bg/Bor0V5k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>エコーお手本</title>
 <style>
@@ -21,10 +21,10 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);letter-sp
 .seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;gap:4px}
 .seg button{border:0;border-radius:999px;background:transparent;color:var(--mut);min-height:42px;padding:0 18px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
 .seg button[aria-pressed=true]{background:var(--panel);color:var(--acc2);box-shadow:var(--sh)}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(12px,1.8vw,20px);align-items:start}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.8vw,20px);align-items:stretch}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
-.body{padding:10px}
-.b3{position:relative;width:100%;height:min(70vh,620px);touch-action:none;cursor:grab;border-radius:14px;overflow:hidden;outline:none;background:radial-gradient(ellipse at 50% 42%,light-dark(#f5f8fb,#2d333a) 0%,light-dark(#dde5ed,#1b1f25) 100%)}
+.body{padding:10px;display:flex;flex-direction:column}
+.b3{position:relative;width:100%;flex:1;min-height:340px;height:auto;touch-action:none;cursor:grab;border-radius:14px;overflow:hidden;outline:none;background:radial-gradient(ellipse at 50% 42%,light-dark(#f5f8fb,#2d333a) 0%,light-dark(#dde5ed,#1b1f25) 100%)}
 .b3:active{cursor:grabbing}
 .b3:focus-visible{box-shadow:0 0 0 3px var(--acc)}
 .b3 canvas{display:block;width:100%;height:100%}
@@ -43,11 +43,12 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);letter-sp
 .clk b{color:var(--mk);font-size:26px}
 .clk small{color:var(--mut);font-size:12px}
 .side{display:grid;gap:clamp(12px,1.8vw,20px)}
-.mon{background:#000;border:8px solid #2a2e34;border-radius:var(--r);padding:10px 10px 8px;color:#e8e8e8;box-shadow:var(--sh)}
+.mon{background:#000;border:8px solid #2a2e34;border-radius:var(--r);padding:10px 10px 8px;color:#e8e8e8;box-shadow:var(--sh);display:flex;flex-direction:column}
+.mbox{flex:1;display:flex;align-items:center;justify-content:center;padding-top:6px}
 .mhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;align-items:baseline;padding:0 4px 6px;border-bottom:1px solid #2b2b2b}
 .mhead b{font-size:clamp(16px,1.9vw,20px)}
 .mhead span{font-size:12px;color:#a8a8a8}
-.mon svg{width:100%;height:auto;display:block;max-height:58vh}
+.mon svg{width:100%;height:auto;display:block;max-height:64vh}
 .mhead i{display:block;font-style:normal;font-size:12.5px;color:#a3adb9}
 .st{margin:6px 4px 0;font-size:15px;font-weight:700;min-height:1.6em}
 .st.g{color:#7cc4ff}.st.m{color:#e6ebf1}.st.n{color:#a3adb9}
@@ -56,20 +57,28 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);letter-sp
 .lv[hidden]{display:none}
 .lv button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #555;background:#1b1b1b;color:#eee;font:inherit;cursor:pointer}
 .lv button[aria-pressed=true]{background:#eee;color:#111;border-color:#eee}
-.smap{padding:12px 14px}
+.smap{padding:12px 14px;display:flex;flex-direction:column}
+.fig{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.cap{font-size:14px;margin:6px 0 0;font-weight:700;text-align:center;min-height:1.5em}
+.eye{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--acc2)}
+.eye svg{width:24px;height:14px;color:#1d6fe0}
+#seen svg{width:100%;height:auto;display:block;max-height:46vh}
+.snt{font-size:15px;font-weight:700;fill:#2a1f1b;stroke:#fffdf9;stroke-width:4px;paint-order:stroke}
+.snp{fill:light-dark(#eef2f7,#2a3038);stroke:light-dark(#c9d2dd,#3d4550)}
+.snd{font-size:15px;font-weight:700;fill:light-dark(#3b4654,#dfe6ee)}
+.sn0{color:var(--mut);margin:0;padding:40px 0}
 .ttl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:baseline;margin-bottom:4px}
 .ttl b{font-size:16px}
 .ttl span{font-size:12px;color:var(--mut)}
 .ttl i{display:inline-block;width:18px;height:9px;border-radius:3px;background:#ffc400a0;border:1.5px dashed #e08a00;vertical-align:0;margin-right:4px}
-.smap svg{width:100%;height:auto;display:block;max-height:34vh}
+#smap{width:100%;height:auto;display:block;max-height:46vh}
 .smap .sl{font-size:10.5px;font-weight:700;fill:light-dark(#1f2933,#eef1f5)}
-#smap-t{font-size:14px;margin:4px 0 0;font-weight:700}
 .views{margin-top:12px;padding:10px 12px 12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
-.vh{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:0 2px 8px}
+.vh{display:block;font-size:14px;font-weight:700;color:var(--mut);margin:0 2px 8px}
 .chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.chips button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;padding:6px 8px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;line-height:1.3;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
-.chips button b{font-size:14.5px;font-weight:700}
-.chips button small{font-size:12px;color:var(--mut)}
+.chips button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:62px;padding:6px 8px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;line-height:1.3;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+.chips button b{font-size:16.5px;font-weight:700}
+.chips button small{font-size:13.5px;color:var(--mut)}
 .chips button:hover{border-color:var(--acc)}
 .chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .chips button[aria-pressed=true] small{color:#ffffffd9}
@@ -90,6 +99,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .pb thead small{display:block;font-size:11.5px;font-weight:400;color:var(--mut)}
 .pb tbody th{width:24%;font-size:13px;color:var(--mut);white-space:nowrap}
 .pb td[colspan]{text-align:center}
+.pb thead th .pfig{display:block;width:min(120px,100%);height:auto;margin:0 0 4px}
+.pbc{margin:16px 0 6px;font-size:15px;color:var(--acc2)}
+.pbl{margin:0;padding-left:1.2em;font-size:14px;line-height:1.55}
+.pbl li{margin:0 0 6px}
 @media(max-width:480px){.pb{padding:12px 12px 14px}.pb th,.pb td{padding:7px 6px}.pb table{font-size:13px}.pb tbody th{white-space:normal}}
 .fem{margin-top:6px!important;color:var(--acc2);font-weight:700}
 .fem:empty{display:none}
@@ -97,7 +110,7 @@ footer{padding-block:18px 28px;font-size:13px;color:var(--mut)}
 footer details{background:var(--soft);border-radius:14px;padding:10px 16px}
 footer summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:28px}
 footer p{margin:6px 0 0;max-width:70em}
-@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.b3{height:56vh}.mon svg{max-height:52vh}.seg button{padding:0 14px}}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.b3{flex:none;height:56vh}.mon svg{max-height:52vh}.seg button{padding:0 14px}}
 @media(orientation:landscape) and (max-height:540px){
 .wrap{padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
 header{padding-block:8px 4px}
@@ -106,12 +119,12 @@ h1{font-size:18px;white-space:nowrap}h1 small{display:none}
 .seg{padding:3px;gap:2px}.seg button{min-height:34px;padding:0 11px;font-size:13px}
 .views{margin-top:6px;padding:5px 8px}.vh{display:none}
 .chips{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-.chips button{min-height:38px;padding:2px 4px;border-radius:10px;line-height:1.2}
-.chips button b{font-size:12.5px}.chips button small{font-size:10.5px}
+.chips button{min-height:42px;padding:2px 4px;border-radius:10px;line-height:1.2}
+.chips button b{font-size:14px}.chips button small{font-size:11.5px}
 main{margin-top:8px}
 .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .body{padding:6px}
-.b3{height:calc(100vh - 96px);height:calc(100dvh - 96px);min-height:220px}
+.b3{flex:none;height:calc(100vh - 104px);height:calc(100dvh - 104px);min-height:220px}
 .tools{margin-bottom:6px;gap:6px}
 .clk{padding:3px 10px;gap:10px;font-size:14px;line-height:1.3}
 .clk svg{width:48px;height:48px}.clk b{font-size:18px}
@@ -141,20 +154,21 @@ main{margin-top:8px}
 <div class="b3" id="b3" tabindex="0" role="application" aria-label="座った人の3Dイラスト。ドラッグすると体が回ります。プローブは上の「位置」のボタンで動きます"><div id="labs"></div><p class="nogl" id="nogl" hidden>この端末では3D表示ができません。上の「位置」のボタンで断面を見られます。</p><p class="dh" aria-hidden="true">ドラッグで体の向きを変えられます</p></div>
 <p class="ind">体の形や内臓の位置・大きさには個人差があります。<br>ここで示す場所は目安です。</p>
 </section>
-<div class="side">
 <section class="mon" aria-label="エコー画面">
 <div class="mhead"><div><b id="vt"></b><i id="vt2"></i></div><span id="vs"></span></div>
-<svg id="scr" viewBox="-50 0 510 372" role="img" aria-label="エコー画面"></svg>
-
+<div class="mbox"><svg id="scr" viewBox="-50 0 510 372" role="img" aria-label="エコー画面"></svg></div>
 <div class="lv" id="lv" hidden>ビームの向き
 <button type="button" data-l="0">大動脈弁</button><button type="button" data-l="1">僧帽弁</button><button type="button" data-l="2">乳頭筋</button>
 </div>
 </section>
 <section class="card smap" aria-label="断面の位置">
 <div class="ttl"><b>どこを切っているか</b><span><i></i>超音波の断面　● プローブ</span></div>
-<svg id="smap" viewBox="30 0 240 200" role="img" aria-label="断面の位置の図"></svg><p id="smap-t"></p>
+<div class="fig"><svg id="smap" viewBox="30 0 240 200" role="img" aria-label="断面の位置の図"></svg></div><p id="smap-t" class="cap"></p>
 </section>
-</div>
+<section class="card smap sn" aria-label="目に見える面">
+<div class="ttl"><b>目に見える面</b><span class="eye"><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M1,7 Q12,-3 23,7 Q12,17 1,7 Z" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="7" r="3.6" fill="currentColor"/></svg><span id="seen-e"></span></span></div>
+<div class="fig" id="seen"></div><p id="seen-t" class="cap"></p>
+</section>
 </div>
 
 <div class="info">
@@ -166,18 +180,27 @@ main{margin-top:8px}
 <h2 id="pb-h">プローブのちがい</h2>
 <p class="pbn">数値は一般的な目安です。装置やメーカーで変わります。</p>
 <div class="tw"><table>
-<thead><tr><th scope="col"></th><th scope="col">心臓用<small>セクタ（フェーズドアレイ）</small></th><th scope="col">おなか用<small>コンベックス</small></th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col"><svg class="pfig" viewBox="0 -2 150 132" aria-hidden="true"><path d="M75,61 L33,109 A64 64 0 0 0 117,109 Z" fill="#ffc400" fill-opacity=".3" stroke="#e08a00" stroke-width="1.6" stroke-dasharray="5 3"/><path d="M58,8 Q75,2 92,8 L90,44 Q90,50 84,52 L66,52 Q60,50 60,44 Z" fill="#f5a9b8" stroke="#8a6450" stroke-width="2"/><rect x="64" y="52" width="22" height="9" rx="2" fill="#7a6a64" stroke="#5e4a3e" stroke-width="1.5"/><circle cx="91" cy="34" r="3.6" fill="#fff0b3" stroke="#c9a400" stroke-width="1.2"/><path d="M68,8 Q75,-6 82,8" fill="none" stroke="#8a6450" stroke-width="2"/></svg>心臓用<small>セクタ（フェーズドアレイ）</small></th><th scope="col"><svg class="pfig" viewBox="0 -2 150 132" aria-hidden="true"><path d="M49.6,50.7 A48 48 0 0 0 100.4,50.7 L133.3,103.3 A110 110 0 0 1 16.7,103.3 Z" fill="#ffc400" fill-opacity=".3" stroke="#e08a00" stroke-width="1.6" stroke-dasharray="5 3"/><path d="M62,6 Q75,0 88,6 L91,26 Q107,28 105.9,46.8 A48 48 0 0 1 44.1,46.8 Q43,28 59,26 Z" fill="#9fd8c6" stroke="#5b7f73" stroke-width="2"/><path d="M105.9,46.8 A48 48 0 0 1 44.1,46.8" fill="none" stroke="#5e4a3e" stroke-width="4" stroke-linecap="round"/><circle cx="102" cy="36" r="3.6" fill="#fff0b3" stroke="#c9a400" stroke-width="1.2"/><path d="M68,6 Q75,-8 82,6" fill="none" stroke="#5b7f73" stroke-width="2"/></svg>おなか用<small>コンベックス</small></th></tr></thead>
 <tbody>
-<tr><th scope="row">当てる面</th><td>小さく平ら</td><td>弓なりにカーブ</td></tr>
-<tr><th scope="row">面の大きさ</th><td>約2 cm<br>肋骨のすき間に入る</td><td>約5〜6 cm</td></tr>
+<tr><th scope="row">走査方式</th><td>電子セクタ走査</td><td>電子コンベックス走査</td></tr>
+<tr><th scope="row">振動子の並び</th><td>平らな面に小さくまとめて並ぶ</td><td>弓なりの面に並ぶ</td></tr>
+<tr><th scope="row">ビームの出し方</th><td>素子ごとに送信のタイミングをずらし（遅延）<br>ビームの向きを振る</td><td>使う素子の組を順にずらして送受信<br>面がカーブしているので扇形に広がる</td></tr>
+<tr><th scope="row">当てる面</th><td>小さい（約2 cm）<br>肋骨のすき間に入る</td><td>大きい（約5〜6 cm）</td></tr>
 <tr><th scope="row">画面の形</th><td>扇形<br>上が1点にしぼられる</td><td>扇形<br>上も弧で広い</td></tr>
-<tr><th scope="row">周波数</th><td>約1〜5 MHz</td><td>約2〜6 MHz</td></tr>
-<tr><th scope="row">よく使う深さ</th><td>約14〜18 cm</td><td>約15〜20 cm</td></tr>
+<tr><th scope="row">中心周波数</th><td>約2〜5 MHz</td><td>約3〜6 MHz</td></tr>
+<tr><th scope="row">見える深さ</th><td>約15〜20 cm</td><td>約15〜20 cm</td></tr>
 <tr><th scope="row">浅いところ</th><td>せまく見える</td><td>広く見える</td></tr>
-<tr><th scope="row">得意なこと</th><td>肋骨のすき間から心臓を見る<br>速い動きを追う</td><td>肝臓や腎臓など<br>広い範囲を見わたす</td></tr>
-<tr><th scope="row">ビームの出し方</th><td>電気的にビームの向きを振る</td><td>カーブに並んだ素子から順に出す</td></tr>
+<tr><th scope="row">主な用途</th><td>心臓（経胸壁心エコー）</td><td>肝臓、胆のう、膵臓、腎臓、脾臓<br>産科</td></tr>
 <tr><th scope="row">マーカー</th><td colspan="2">側面のライトやくぼみ。画面の「●」の側に映ります</td></tr>
 </tbody></table></div>
+<h3 class="pbc">どのプローブにも共通</h3>
+<ul class="pbl">
+<li>周波数を上げると分解能は良くなります。<br>そのぶん減衰が大きく、深くまで届きません。</li>
+<li>距離分解能はパルスの長さで決まります。<br>方位分解能はビームの幅で決まります。</li>
+<li>減衰は周波数にほぼ比例します。<br>軟部組織で約0.5〜1 dB/cm/MHzです。</li>
+<li>装置は軟部組織の音速を約1540 m/sとして深さを計算します。</li>
+<li>ゼリーは皮膚とプローブの間の空気を除くために塗ります。<br>空気との境目では超音波がほとんど反射します。</li>
+</ul>
 </section>
 </div></main>
 <footer><div class="wrap"><details><summary>この画面について</summary>
@@ -400,6 +423,79 @@ function smap(){
  const NJ={lv:'左室',rv:'右室',ra:'右房',la:'左房',aorta:'大動脈',pa:'肺動脈',heart:'心臓',liver:'肝臓',gb:'胆のう',stom:'胃',spl:'脾臓',kidR:'右腎',kidL:'左腎',ivc:'下大静脈',pv:'門脈',sv:'脾静脈',panc:'膵臓'};
  $('smap-t').textContent='この断面が通るところ：'+on.map(i=>NJ[i]).join('・');
 }
+// 目に見える面
+const SEEN={
+ plax:{e:'体の左側から見た面',r:90,s:['頭の方','背中','足の方','体の前']},
+ psax:{e:'足の方から見上げた面',r:0,s:['体の前','体の左','背中','体の右']},
+ a4c:{e:'背中の方から見た面',r:180,s:['頭の方','体の右','足の方','体の左']},
+ a2c:{e:'体の左側から見た面',r:180,s:['頭の方','背中','足の方','体の前']},
+ aorta:{e:'体の左側から見た面',r:90,s:['頭の方','背中','足の方','体の前']},
+ ivcL:{e:'体の左側から見た面',r:90,s:['頭の方','背中','足の方','体の前']},
+ pv:{e:'足の方から見上げた面',r:0,s:['体の前','体の左','背中','体の右']},
+ rk:{e:'体の前から見た面',r:90,s:['頭の方','体の左','足の方','体の右']},
+ lk:{e:'背中の方から見た面',r:90,s:['頭の方','体の右','足の方','体の左']},
+ panc:{e:'足の方から見上げた面',r:0,s:['体の前','体の左','背中','体の右']}};
+const SNC=[['右室|右房|肺動脈|三尖','#a9bde6'],['左室後壁|中隔|乳頭筋|心尖','#e8b3a7'],['左室|左房|大動脈弁|僧帽','#ec9a95'],
+ ['大動脈|動脈','#db6f73'],['心臓','#ec9a95'],['静脈|門脈|臍部','#8fa6da'],['肝臓','#e3a99c'],['胆のう','#c9d98a'],
+ ['腎','#c9b3e0'],['脾臓','#b9a6d8'],['胃','#f2bdb6'],['膵臓','#f2d07e'],['椎体','#efe6cf']];
+const snc=t=>{for(const[re,c]of SNC)if(new RegExp(re).test(t))return c;return null};
+const hx=c=>{c=c.trim();if(c[0]!=='#')return null;if(c.length===4)c='#'+[...c.slice(1)].map(q=>q+q).join('');return[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))};
+const mix=(a,b,t)=>'#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');
+const gy=c=>{const v=hx(c);return v?(v[0]*.3+v[1]*.59+v[2]*.11)/255:null};
+const SOL='#a77d6a';
+function seen(){
+ const box=$('seen'),k=MT.v,ok=!!k&&MT.q>=.6;
+ if(!ok){box.innerHTML=`<p class="sn0">上の「位置」を押すと出ます</p>`;$('seen-e').textContent='';$('seen-t').textContent='';return}
+ const sv=SEEN[k],v=V[k],c=v.g==='a',dr=v.draw(),[kk,dy]=v.tf,top=c?24:8,fan=c?FC:FS;
+ const mp=(x,y)=>[200+(x-200)*kk,top+(y-top)*kk+dy];
+ const cy=c?194:178,hw=c?246:219,hh=c?170:170,rot=sv.r%180!==0,W=rot?hh:hw,H=rot?hw:hh;
+ const pw=78,ph=30,vb=[200-W-pw,cy-H-ph,2*(W+pw),2*(H+ph)];
+ const base=c?'#efd9cc':'#f3e2d8',flu=c?'#9fb2e0':'#ec9a95';
+ const tfs=`translate(0 ${dy}) translate(200 ${top}) scale(${kk}) translate(-200 ${-top})`;
+ const skin=c?(()=>{const o=[200,-196],h=32*Math.PI/180,sn=Math.sin(h),cs=Math.cos(h),pt=r=>[(o[0]-r*sn).toFixed(1),(o[1]+r*cs).toFixed(1),(o[0]+r*sn).toFixed(1)],
+  b=(r1,r2,f)=>{const[a,y,bb]=pt(r1),[a2,y2,b2]=pt(r2);return`<path d="M${a},${y} A${r1} ${r1} 0 0 0 ${bb},${y} L${b2},${y2} A${r2} ${r2} 0 0 1 ${a2},${y2} Z" fill="${f}" stroke="${SOL}" stroke-width="1"/>`};
+  return b(220,240,'#f6dcc8')+b(240,258,'#e9b8a8')})():'';
+ box.innerHTML=`<svg viewBox="${vb.join(' ')}" role="img" aria-label="${sv.e}"><defs><clipPath id="snc"><path d="${fan}"/></clipPath></defs>
+ <g transform="rotate(${-sv.r} 200 ${cy})"><g clip-path="url(#snc)"><rect x="-80" y="-80" width="560" height="480" fill="${base}"/><g id="sng" transform="${tfs}">${dr.s}</g>${skin}</g>
+ <path d="${fan}" fill="none" stroke="#e08a00" stroke-width="3"/></g><g id="snl"></g></svg>`;
+ const g=$('sng'),els=[...g.querySelectorAll('path,ellipse,circle,rect,line,polygon')];
+ const SVGP=g.ownerSVGElement,pt=SVGP.createSVGPoint();
+ const anc=dr.L.filter(l=>!/弁/.test(l[0])).map(l=>({t:l[0].split('|')[0],x:l[1],y:l[2],c:snc(l[0])})).filter(a=>a.c);
+ const info=[];
+ for(const el of els){const f=el.getAttribute('fill'),st=el.getAttribute('stroke');
+  if(f&&/^rgba\(0,0,0/.test(f)){el.remove();continue}
+  if(!f||f==='none'){if(st){const l=gy(st),w=+(el.getAttribute('stroke-width')||1);
+    if(l===null)continue;if(l>.5){el.setAttribute('stroke',SOL);el.setAttribute('stroke-width',Math.max(1.3,w*.5))}else el.setAttribute('stroke',flu)}continue}
+  const l=gy(f);if(l===null)continue;let a=0;try{const b=el.getBBox();a=b.width*b.height}catch(e){}
+  info.push({el,l,a})}
+ const pin=(el,x,y)=>{pt.x=x;pt.y=y;try{return el.isPointInFill(pt)}catch(e){return false}};
+ const ref={};let prev=[];
+ for(const o of info){
+  let lab=null;if(o.a>600)for(const q of anc)if(pin(o.el,q.x,q.y)){lab=q;break}
+  let col,g0;
+  if(lab){col=lab.c;g0=ref[lab.t]??(ref[lab.t]=o.l)}
+  else if(o.l<.14&&o.a>120){col=flu;g0=o.l}
+  else{let par=null;const b=o.el.getBBox(),cx=b.x+b.width/2,cy2=b.y+b.height/2;
+   for(let i=prev.length-1;i>=0;i--)if(pin(prev[i].el,cx,cy2)){par=prev[i];break}
+   if(par){col=par.col;g0=par.g0}else if(o.l>.8){col='#f3ead8';g0=o.l}else{col=base;g0=o.l}}
+  const d=o.l-g0,cv=hx(col);let fc=col;
+  if(d<-.04)fc=mix(cv,[92,58,48],Math.min(.3,-d*.7));else if(d>.04)fc=mix(cv,[255,255,255],Math.min(.55,d*.9));
+  o.el.setAttribute('fill',fc);o.el.removeAttribute('stroke');o.col=col;o.g0=g0;prev.push(o)}
+ for(const o of info)if(o.a>600)o.el.setAttribute('stroke',SOL),o.el.setAttribute('stroke-width','1.2');
+ // 文字
+ const R=-sv.r*Math.PI/180,rp=(x,y)=>{const dx=x-200,dy2=y-cy;return[200+dx*Math.cos(R)-dy2*Math.sin(R),cy+dx*Math.sin(R)+dy2*Math.cos(R)]};
+ const tw=q=>[...q].reduce((s,ch)=>s+(ch.charCodeAt(0)>255?15:9),0);
+ const B=[];for(const l of dr.L){const [ax0,ay0]=mp(l[1],l[2]);if(!inside(ax0,ay0,c))continue;const [ax,ay]=rp(ax0,ay0),t=l[0].split('|')[0];B.push({t,ax,ay,x:ax,y:ay,w:tw(t)+10,h:22})}
+ for(let it=0;it<120;it++){let mv=0;for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],ox=(a.w+b.w)/2+3-Math.abs(a.x-b.x),oy=(a.h+b.h)/2+2-Math.abs(a.y-b.y);
+  if(ox>0&&oy>0){mv=1;if(oy<=ox){const s=a.y<=b.y?-1:1;a.y+=s*(oy/2+.5);b.y-=s*(oy/2+.5)}else{const s=a.x<=b.x?-1:1;a.x+=s*(ox/2+.5);b.x-=s*(ox/2+.5)}}}if(!mv)break}
+ let s='';for(const b of B){if(Math.hypot(b.x-b.ax,b.y-b.ay)>6)s+=`<line x1="${b.x.toFixed(1)}" y1="${b.y.toFixed(1)}" x2="${b.ax.toFixed(1)}" y2="${b.ay.toFixed(1)}" stroke="#5b4a42" stroke-width="1.2"/><circle cx="${b.ax.toFixed(1)}" cy="${b.ay.toFixed(1)}" r="2.6" fill="#5b4a42"/>`}
+ for(const b of B)s+=`<text x="${b.x.toFixed(1)}" y="${(b.y+5).toFixed(1)}" class="snt" text-anchor="middle">${b.t}</text>`;
+ const [tl,rl,bl,ll]=sv.s,pill=(x,y,t)=>{const w=tw(t)+18;return`<rect x="${(x-w/2).toFixed(1)}" y="${(y-13).toFixed(1)}" width="${w}" height="26" rx="13" class="snp"/><text x="${x}" y="${y+5}" class="snd" text-anchor="middle">${t}</text>`};
+ s+=pill(200,cy-H-ph/2+2,tl)+pill(200,cy+H+ph/2-2,bl)+pill(200-W-pw/2,cy,ll)+pill(200+W+pw/2,cy,rl);
+ $('snl').innerHTML=s;
+ $('seen-e').textContent=sv.e;
+ $('seen-t').textContent=sv.r===0?'この向きのまま、画面と同じ向きです':sv.r===180?'180°回すと、画面と同じ向きになります':'右に90°回すと、画面と同じ向きになります';
+}
 let cur='plax',sex='f',mode='h';const quiz=false,rev=new Set();
 const $=id=>document.getElementById(id);
 const scr=$('scr');
@@ -510,7 +606,7 @@ function cn(k,l){if(k==='psax')return['短軸像',PSN[l]];const n=V[k].n,i=n.ind
  return i>0?[n.slice(0,i),n.slice(i+1,-1)]:n.split(' ')}
 function chips(){$('chips').innerHTML=CH[mode].map(([k,l])=>{const[a,b]=cn(k,l);
  return`<button type="button" data-v="${k}"${l!==undefined?` data-l="${l}"`:''} aria-pressed="${MT.v===k&&MT.q>=.8&&(l===undefined||l===lvl)}"><b>${a}</b><small>${b||''}</small></button>`}).join('')}
-function upd(){MT=match();if(MT.v)cur=MT.v;upd3d();clockPanel();smap();screen();status();info();chips();
+function upd(){MT=match();if(MT.v)cur=MT.v;upd3d();clockPanel();smap();screen();seen();status();info();chips();
  for(const [id,on] of [['sx-f',sex==='f'],['sx-m',sex==='m'],['md-h',mode==='h'],['md-a',mode==='a']])$(id).setAttribute('aria-pressed',String(on));save()}
 let rq=0;const later=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;upd()})};
 
@@ -584,11 +680,16 @@ function build(){
  limb([0,56,0],[0,66,0],f?3.9:5.2,SK,SKO,false);
  const hs=f?.94:1;ell(SK,SKO,8.2*hs,10*hs,8.8*hs,0,71.5,0);
  {const HR=flat(0x6e4c3d),HO=olm(0x4a3128,.5),cap=(r,tl,sc,pos,rx)=>add(new T.SphereGeometry(r,40,20,0,Math.PI*2,0,tl),HR,HO,pos,sc,[rx,0,0]);
-  if(f){cap(1,1.95,[8.7,10.3,9.3],[0,72.2,-.6],-.5);ell(HR,HO,7.6,7.4,4.2,0,65.5,-5.4)}
+  if(f){const bg=new T.SphereGeometry(1,72,48),bp=bg.attributes.position,v=new T.Vector3(),ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+   for(let i=0;i<bp.count;i++){v.fromBufferAttribute(bp,i);let {x,y,z}=v;
+    const w=ss(.3,.62,z)*ss(.26,.04,y)*ss(.78,.5,Math.abs(x)),k=1-.5*w,fl=1+.1*ss(0,-.6,y);
+    if(y<-.66){const q=-.66/y;y*=q}
+    bp.setXYZ(i,x*9.2*k*fl,72.3+y*9.9*k,-.7+z*9.4*k*fl)}
+   bg.computeVertexNormals();add(bg,HR,HO)}
   else cap(1,1.25,[8.7,10.4,9.3],[0,72,-.3],-.35)}
- ell(SK,SKO,1.4,2.6,1.6,-8.2,71,0);ell(SK,SKO,1.4,2.6,1.6,8.2,71,0);
- if(f)for(const s of [-1,1]){const y=40.5,x=s*7.4,z=ZS*Math.sqrt(Math.max(rad(y)**2-x*x,0))-1.9;ell(SK,SKO,6,6,5.4,x,y,z,[-.25,0,0])}
- else{const cl=new T.Mesh(new T.TorusGeometry(9,.12,4,24,Math.PI*.5),new T.MeshBasicMaterial({color:BR}));cl.position.set(0,50.5,ZS*rad(50.5)-.1);cl.rotation.set(0,0,Math.PI*.25);g.add(cl)}
+ if(!f){ell(SK,SKO,1.4,2.6,1.6,-8.2,71,0);ell(SK,SKO,1.4,2.6,1.6,8.2,71,0)}
+ if(f){const BO2=olm(BO,.5);for(const s of [-1,1]){const y=40.5,x=s*7.4,z=ZS*Math.sqrt(Math.max(rad(y)**2-x*x,0))-1.9;ell(SK,BO2,5.6,5.6,5,x,y,z,[-.25,0,0])}}
+ 
  add(new T.CylinderGeometry(18,18,3.2,48),ST,STO,[0,-2.4,6]);
  for(let i=0;i<3;i++){const a=i*2.094+.5;limb([Math.cos(a)*13,-4,6+Math.sin(a)*13],[Math.cos(a)*16,-44,6+Math.sin(a)*16],1.1,ST,STO,false)}
  const O={},om=(c,o=1)=>{const m=new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthTest:false,depthWrite:false});m.userData.base=c;return m};
