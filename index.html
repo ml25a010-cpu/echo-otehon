@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-g5m6JfAoCdnVn98z6SbdHKJ5htw6Adq4MQ61JfkRwvo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-E5n3binvjBu9svC9bey9YuEsvWXiHzTMU4LsP4XKpPQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>エコーお手本</title>
 <style>
@@ -337,10 +337,10 @@ see:'肝臓の奥に膵臓、その背中側に脾静脈。さらに奥に上腸
 tip:'脾静脈が膵臓を探す目印です。胃のガスで隠れるときは、息を吸っておなかをふくらませると見やすくなります。',
 draw:()=>({bg:'#4e4e4e',s:
 P('M-60,20 L460,20 L460,38 Q380,44 330,66 Q290,90 246,100 Q186,110 156,142 Q118,190 66,222 Q16,242 -60,250 Z','#6e6e6e')+
-DOT([[40,120,6],[110,80,5],[200,60,6],[20,190,5],[280,52,4]])+
+DOT([[40,124,7],[112,86,6],[206,70,7],[20,190,6]])+
 P('M460,38 Q380,44 330,66 Q290,90 246,100 Q186,110 156,142 Q118,190 66,222',0,'#bdbdbd',2.5)+
-E(304,100,50,18,'#2e2e2e',-10,'#9a9a9a',5)+E(304,100,38,8,'#4a4a4a',-10,'#e0e0e0',2)+
-P('M152,178 Q158,152 200,150 Q240,148 282,140 Q330,130 372,136 Q402,142 398,158 Q386,174 340,174 Q300,176 268,182 Q240,192 214,198 Q176,208 158,198 Q146,190 152,178 Z','#a4a4a4')+
+E(304,100,52,20,'#1c1c1c',-10,'#b4b4b4',6)+E(304,100,38,8,'#262626',-10,'#f2f2f2',3)+
+P('M152,178 Q158,152 200,150 Q240,148 282,140 Q330,130 372,136 Q402,142 398,158 Q386,174 340,174 Q300,176 268,182 Q240,192 214,198 Q176,208 158,198 Q146,190 152,178 Z','#b8b8b8')+
 P('M232,192 Q300,184 382,172',0,F,7)+
 C(262,212,7,F,'#dcdcdc',4)+P('M278,232 Q246,226 206,234',0,F,3)+
 C(278,252,19,F,W,2.5)+E(186,234,27,15,F)+
@@ -483,7 +483,7 @@ function screen(sm){
  <filter id="sp${x}" filterUnits="userSpaceOnUse" x="-50" y="0" width="510" height="372" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/>
  <feTurbulence type="fractalNoise" baseFrequency=".17 .42" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" values="2 0 0 0 -.52 2 0 0 0 -.52 2 0 0 0 -.52 0 0 0 0 1" result="g"/>
  <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="2" seed="3" result="w"/><feColorMatrix in="w" values="1.1 0 0 0 .3 1.1 0 0 0 .3 1.1 0 0 0 .3 0 0 0 0 1" result="lf"/>
- <feComposite in="g" in2="lf" operator="arithmetic" k1="1" result="gl"/><feComposite in="b" in2="gl" operator="arithmetic" k1="1.6" k2=".22"/></filter>
+ <feComposite in="g" in2="lf" operator="arithmetic" k1="1" result="gl"/><feComposite in="b" in2="gl" operator="arithmetic" k1="1.1" k2=".5"/></filter>
  <linearGradient id="tg${x}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
  <g clip-path="url(#cp${x})"><g filter="url(#sp${x})"><rect x="-60" y="-80" width="540" height="480" fill="${dr.bg}"/><g transform="${er}"><g transform="${tfs}">${dr.s}</g></g><rect x="-60" y="-80" width="540" height="480" fill="${dr.bg}" opacity="${fade.toFixed(2)}"/>${nf(c)}</g><path d="${fan}" fill="url(#tg${x})"/></g>
  <path d="${fan}" fill="none" stroke="#2c2c2c" stroke-width="1.5"/>${tk}
