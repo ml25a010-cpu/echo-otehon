@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GJcv38K1OVMUmTk6DGtKW9QGc81gSspYyl4srtuzxYA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aSvIj3+Ufo5z6wL4/em4RnKybfLYIKU+JDl4+OIiagA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>エコーお手本</title>
 <style>
@@ -41,6 +41,10 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);letter-sp
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 2px 0;padding:0;list-style:none;font-size:13px;color:var(--mut)}
 .legend li{background:var(--soft);border-radius:999px;padding:3px 12px}
 .legend b{color:var(--ink)}
+.led{display:inline-block;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #3aa7e0,0 0 7px 3px #7fd0ff;vertical-align:-1px;margin-right:6px;animation:bl 1.2s ease-in-out infinite}
+@keyframes bl{50%{box-shadow:0 0 0 2px #3aa7e0,0 0 2px 0 #7fd0ff}}
+.ind{margin:8px 4px 0;font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.led{animation:none}}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #8b8b8b;background:#fff;vertical-align:-1px;margin-right:4px}
 .tools{display:flex;gap:8px;margin-top:10px}
 .clk{flex:1;display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:6px 12px;font-size:13px;line-height:1.45;color:var(--ink)}
@@ -120,7 +124,7 @@ main{margin-top:8px}
 </head>
 <body>
 <header><div class="wrap top">
-<h1>エコーお手本<small>プローブを動かして、見本と同じ画面が出る場所をさがします</small></h1>
+<h1>エコーお手本<small>お手本の位置を押すと、プローブがその場所に動きます</small></h1>
 <div class="sw">
 <div class="seg" role="group" aria-label="体"><button id="sx-f" type="button" aria-pressed="true">女性</button><button id="sx-m" type="button" aria-pressed="false">男性</button></div>
 <div class="seg" role="group" aria-label="プローブ"><button id="md-h" type="button" aria-pressed="true">心臓</button><button id="md-a" type="button" aria-pressed="false">おなか</button></div>
@@ -131,14 +135,17 @@ main{margin-top:8px}
 <main><div class="wrap">
 <div class="stage">
 <section class="card body" aria-label="体とプローブ">
-<div class="b3" id="b3" tabindex="0" role="application" aria-label="座った人の3Dイラスト。体の上をドラッグするとプローブが動き、まわりをドラッグすると体が回ります"><div id="labs"></div><div class="mini" id="mini" aria-hidden="true"></div><p class="nogl" id="nogl" hidden>この端末では3D表示ができません。下の「お手本の位置」のボタンで断面を見られます。</p></div>
+<div class="b3" id="b3" tabindex="0" role="application" aria-label="座った人の3Dイラスト。ドラッグすると体が回ります。プローブは上のお手本の位置のボタンで動きます"><div id="labs"></div><div class="mini" id="mini" aria-hidden="true"></div><p class="nogl" id="nogl" hidden>この端末では3D表示ができません。下の「お手本の位置」のボタンで断面を見られます。</p></div>
 <div class="tools"><div class="clk" id="clock" aria-live="polite"></div><button type="button" class="flip" id="flip">向きを<br>変える</button></div>
 <ul class="legend">
-<li><b>ドラッグ</b>：プローブと体が動く</li>
+<li><b>ドラッグ</b>：体が回る</li>
+<li><b>お手本の位置</b>：プローブがそこへ動く</li>
 <li><span class="dot"></span><b>白い丸</b>：正しい場所</li>
+<li><span class="led"></span><b>光るライト</b>：マーカー</li>
 <li><b>左上</b>：見本の画面</li>
 <li><b>向きを変える</b>：同じ場所で別の断面に</li>
 </ul>
+<p class="ind">体の形や内臓の位置・大きさには個人差があります。ここで示す場所は目安です。</p>
 </section>
 <div class="side">
 <section class="mon" aria-label="エコー画面">
@@ -165,9 +172,10 @@ main{margin-top:8px}
 </div>
 </div></main>
 <footer><div class="wrap"><details><summary>この画面について</summary>
-<p>画面はわかりやすくした模式図です。実際の画像はざらざらしていて、境界はもっとぼやけます。プローブの位置と向きがお手本に近いほど、はっきり映るようにしています。</p>
+<p>体の形、内臓の位置や大きさには個人差があります。体格、年齢、呼吸でも変わります。実際は画面を見ながらプローブを少しずつ動かして合わせます。</p>
+<p>画面はわかりやすくした模式図です。実際の画像はざらざらしていて、境界はもっとぼやけます。</p>
 <p>断面は資料の12枚（心臓6枚、おなか6枚）に合わせています。おなかの縦の断面は、資料の絵と同じく頭側が画面右になるようにしています。</p>
-<p>プローブの青い印がマーカーです。画面の「●」の側がマーカー側です。施設や装置の設定で左右が逆のこともあります。黄色い扇形はプローブの面の真ん中から出る超音波の範囲です。</p>
+<p>プローブの光っているライトがマーカーです。画面の「●」の側がマーカー側です。施設や装置の設定で左右が逆のこともあります。黄色い扇形はプローブの面の真ん中から出る超音波の範囲です。</p>
 <p>座ったままでも当てられますが、心尖部は左を下にして横になる（左側臥位）と出やすく、おなかはあお向けのほうが安定します。</p>
 </details></div></footer>
 <script src="three.min.js"></script>
@@ -448,7 +456,7 @@ function status(){
  if(MT.near==='psax'){if(Math.abs(MT.dy)>3.6)parts.push(MT.dy>0?'少し足側へ':'少し頭側へ')}
  else if(Math.abs(MT.dy)>1.2)parts.push(MT.dy>0?'少し足側へ':'少し頭側へ');
  if(Math.abs(MT.arc)>1.2)parts.push(MT.arc>0?'被験者の右へ':'被験者の左へ');
- if(MT.q>=.8){st.className='st g';st.textContent=n+'がきれいに出ています';hi.textContent=[parts.length?'もっと良くするなら：'+parts.join('、'):'',MT.alts>1?'「向きを変える」で別の断面になります':'',MT.near==='psax'?'上下に少し動かすと高さが変わります':''].filter(Boolean).join('　')}
+ if(MT.q>=.8){st.className='st g';st.textContent=n+'がきれいに出ています';hi.textContent=[parts.length?'もっと良くするなら：'+parts.join('、'):'',MT.alts>1?'「向きを変える」で別の断面になります':''].filter(Boolean).join('　')}
  else if(MT.q>=.3){st.className='st m';st.textContent=n+'が出かかっています';hi.textContent='あと少し：'+parts.join('、')}
  else if(MT.q>0){st.className='st n';st.textContent='よく見えません';hi.textContent='近いのは'+n+'。'+parts.join('、')}
  else{st.className='st n';st.textContent='肺や骨の影で見えません';hi.textContent='白い丸に近づけてみてください'}
@@ -473,11 +481,8 @@ function init3d(){
  new ResizeObserver(size).observe(box);
  const pts=new Map();let moved=0,pinch=0,drag=false,onPr=false;
  const ndc=e=>{const rc=box.getBoundingClientRect();return new T.Vector2((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1)};
- const hitBody=e=>{if(!S3.torso)return null;S3.ray.setFromCamera(ndc(e),S3.camera);const h=S3.ray.intersectObjects([S3.torso,...S3.probe.children],false);return h[0]||null};
- const moveTo=e=>{S3.ray.setFromCamera(ndc(e),S3.camera);const h=S3.ray.intersectObject(S3.torso,false)[0];if(!h)return;const p=S3.g.worldToLocal(h.point.clone());
-  PS.y=clamp(p.y,8,54);PS.phi=Math.atan2(p.x,p.z/ZS)*180/Math.PI;later()};
  box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;
-  if(pts.size===1){const h=hitBody(e);drag=!!h;onPr=!!h&&h.object!==S3.torso;if(drag){if(!onPr)moveTo(e);box.style.cursor='grabbing'}}
+  if(pts.size===1){drag=false;box.style.cursor='grabbing'}
   else{drag=false;const [a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
  box.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const [px,py]=pts.get(e.pointerId),dx=e.clientX-px,dy=e.clientY-py;pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
   if(pts.size===1){if(drag)moveTo(e);else{S3.yaw-=dx*.012;S3.pitch=clamp(S3.pitch+dy*.008,-.6,1.1);rd()}}
@@ -486,7 +491,6 @@ function init3d(){
  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
  box.addEventListener('wheel',e=>{e.preventDefault();S3.dist=clamp(S3.dist*(1+e.deltaY*.0012),55,260);rd()},{passive:false});
  box.addEventListener('keydown',e=>{
-  if(e.shiftKey){const m={ArrowLeft:[0,-4],ArrowRight:[0,4],ArrowUp:[1,0],ArrowDown:[-1,0]}[e.key];if(m){e.preventDefault();PS.y=clamp(PS.y+m[0],8,54);PS.phi+=m[1];later()}return}
   if(e.key===' '||e.key==='Enter'){e.preventDefault();turn();return}
   const k={ArrowLeft:[.2,0],ArrowRight:[-.2,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(k){e.preventDefault();S3.yaw+=k[0];S3.pitch=clamp(S3.pitch+k[1],-.6,1.1);rd()}});
 }
@@ -603,8 +607,12 @@ function setProbe(){
   for(const x of [-1.35,1.35])part(SP,0xff8aa0,[x*sx,4.5,z*1.52],[.38,.22,.1],false);
   const sm=new T.Mesh(new T.TorusGeometry(.45,.09,6,16,Math.PI),mat(0x4a3b35));sm.position.set(0,4.6,z*1.58);sm.rotation.set(0,z>0?0:Math.PI,Math.PI);sm.renderOrder=82;pr.add(sm);
  }
- if(c)part(SP,0x3aa7e0,[2*sx+.3,3.4,0],[.5,.5,.5]);
- else{part(SP,0x3aa7e0,[2.25,3.4,0],[.5,.5,.5]);part(SP,0xe9f7ff,[2.5,3.6,0],[.17,.17,.17],false);const gl=new T.Mesh(SP,new T.MeshBasicMaterial({color:0x9fdcff,transparent:true,opacity:.35,depthWrite:false}));gl.position.set(2.25,3.4,0);gl.scale.setScalar(.95);gl.renderOrder=83;pr.add(gl)}
+ {const lp=c?[2*sx+.3,3.4,0]:[2.25,3.4,0];
+  part(SP,0x3aa7e0,lp,[.55,.55,.55]);
+  const hm=new T.MeshBasicMaterial({color:0x6ccbff,transparent:true,opacity:.4,depthWrite:false});
+  const gl=new T.Mesh(SP,hm);gl.position.set(...lp);gl.renderOrder=83;pr.add(gl);
+  const co=new T.Mesh(SP,new T.MeshBasicMaterial({color:0xffffff}));co.position.set(lp[0]+.14,lp[1],0);co.scale.setScalar(.42);co.renderOrder=85;pr.add(co);
+  S3.led={hm,gl};blinkSet(performance.now())}
  const cb=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(0,9.6,0),new T.Vector3(0,13,0),new T.Vector3(2,16,1),new T.Vector3(5,18,3)]),20,.35,8),mat(0x9a8a82));cb.renderOrder=80;pr.add(cb);
  const fm=new T.MeshBasicMaterial({color:0xffc400,transparent:true,opacity:.42,side:T.DoubleSide,depthTest:false,depthWrite:false});
  const d=MT.v?V[MT.v].d:(c?16:15);let fan;
@@ -639,6 +647,14 @@ function clockPanel(){const a=PS.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),h=clk
 function sortO(){const cp=S3.camera.position,a=[],on=S3.on||[];
  for(const id in S3.O)for(const m of S3.O[id]){const w=S3.g.localToWorld(m.userData.c.clone());a.push([w.distanceTo(cp)+(id==='lung'?6:0)-(on.includes(id)?200:0),m])}
  a.sort((x,y)=>y[0]-x[0]).forEach(([d,m],i)=>{m.userData.hull.renderOrder=10+i*2;m.renderOrder=11+i*2})}
+const RM=typeof matchMedia=='function'?matchMedia('(prefers-reduced-motion: reduce)'):{matches:true};let bT=0;
+function blinkSet(t){const L=S3.led;if(!L)return;
+ const k=RM.matches?.7:(Math.sin(t/1200*2*Math.PI)+1)/2;
+ L.hm.opacity=.15+.5*k;L.gl.scale.setScalar(.75+.75*k)}
+function blink(t){requestAnimationFrame(blink);
+ if(RM.matches||!S3.ok||!S3.led||document.hidden||t-bT<50)return;
+ bT=t;blinkSet(t);S3.r.render(S3.scene,S3.camera)}
+if(!RM.matches)requestAnimationFrame(blink);
 function rd(){
  if(!S3.ok||!S3.g)return;
  const d=S3.dist*(S3.fit||1),cp=Math.cos(S3.pitch);
