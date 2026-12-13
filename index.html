@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>エコーお手本サイト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf6f1,#1b1816);--panel:light-dark(#ffffff,#25211e);--soft:light-dark(#f6ede5,#2f2925);--ink:light-dark(#2f2723,#f2ece7);--mut:light-dark(#76685f,#b5a89f);--line:light-dark(#eadfd4,#433830);--acc:#d9825b;--acc2:light-dark(#b9603a,#f0a27f);--mk:#3aa7e0;--r:18px;--sh:0 1px 2px light-dark(#5a3f3312,#0006),0 6px 18px light-dark(#5a3f3310,#0004)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(3.5vw,14px)}
+header{padding-block:clamp(14px,2.2vw,24px) 12px}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+h1{font-weight:700;font-size:clamp(22px,2.8vw,32px);line-height:1.2;margin:0;letter-spacing:.02em}
+h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);letter-spacing:0;margin-top:4px}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:999px;background:transparent;color:var(--mut);min-height:42px;padding:0 18px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--acc2);box-shadow:var(--sh)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(12px,1.8vw,20px);align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.body{padding:10px}
+.b3{position:relative;width:100%;height:min(70vh,620px);touch-action:none;cursor:grab;border-radius:14px;overflow:hidden;outline:none;background:radial-gradient(ellipse at 50% 42%,light-dark(#f5f8fb,#2d333a) 0%,light-dark(#dde5ed,#1b1f25) 100%)}
+.b3:active{cursor:grabbing}
+.b3:focus-visible{box-shadow:0 0 0 3px var(--acc)}
+.b3 canvas{display:block;width:100%;height:100%}
+#labs{position:absolute;inset:0;pointer-events:none}
+.l3{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:700;background:light-dark(#fffaf5ee,#2a2420ee);color:light-dark(#8a6450,#e9c9b4);padding:1px 9px;border-radius:999px;border:1px solid #c9a089;white-space:nowrap;pointer-events:none}
+.l3.sp{font-size:11px;background:light-dark(#ffffffcc,#2a2420cc);color:light-dark(#9a6a52,#e9c9b4);border:1px dashed #d9a98c;padding:0 6px}
+.l3.s{border-color:transparent;background:transparent;color:#a77f66;font-size:15px}
+.nogl{position:absolute;inset:auto 12px 12px;margin:0;font-size:14px}
+.mini{position:absolute;top:10px;left:10px;width:clamp(132px,32%,210px);pointer-events:none;background:#0d0d0d;border:3px solid #2e2a28;color:#e8e8e8;border-radius:14px;padding:6px 8px 7px;box-shadow:var(--sh);text-align:center;line-height:1.3}
+.mini svg{width:100%;height:auto;display:block;margin-top:3px}
+.mini b{display:inline-block;font-size:12px;color:#fff;background:var(--acc);border-radius:999px;padding:0 8px;margin-top:2px}
+.mini b.h{background:#d9825b}.mini b.a{background:#4fa98e}
+.mini span{display:block;font-size:12px;font-weight:700;margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 2px 0;padding:0;list-style:none;font-size:13px;color:var(--mut)}
+.legend li{background:var(--soft);border-radius:999px;padding:3px 12px}
+.legend b{color:var(--ink)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #8b8b8b;background:#fff;vertical-align:-1px;margin-right:4px}
+.tools{display:flex;gap:8px;margin-top:10px}
+.clk{flex:1;display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:6px 12px;font-size:13px;line-height:1.45;color:var(--ink)}
+.clk svg{width:60px;height:60px;flex:none}
+.clk b{color:var(--mk);font-size:17px}
+.clk small{color:var(--mut);font-size:12px}
+.flip{flex:none;min-width:104px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer;padding:8px 14px;box-shadow:var(--sh)}
+.flip:disabled{background:var(--soft);color:var(--mut);box-shadow:none;cursor:default}
+.flip:not(:disabled):active{transform:translateY(1px)}
+.side{display:grid;gap:clamp(12px,1.8vw,20px)}
+.mon{background:#0d0d0d;border:8px solid #2e2a28;border-radius:var(--r);padding:10px 10px 8px;color:#e8e8e8;box-shadow:var(--sh)}
+.mhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;align-items:baseline;padding:0 4px 6px;border-bottom:1px solid #2b2b2b}
+.mhead b{font-size:clamp(16px,1.9vw,20px)}
+.mhead span{font-size:12px;color:#a8a8a8}
+.mon svg{width:100%;height:auto;display:block;max-height:42vh}
+.m2{margin-top:12px;border-top:1px solid #2b2b2b;padding-top:8px}
+.m2 b{font-size:clamp(14px,1.5vw,16px)}
+.st{margin:6px 4px 0;font-size:15px;font-weight:700;min-height:1.6em}
+.st.g{color:#6fe0a4}.st.m{color:#ffd45c}.st.n{color:#ff9a7a}
+.hint{margin:0 4px;font-size:14px;color:#cfcfcf;min-height:1.5em}
+.lv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 4px 0;font-size:14px;color:#cfcfcf}
+.lv[hidden]{display:none}
+.lv button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #555;background:#1b1b1b;color:#eee;font:inherit;cursor:pointer}
+.lv button[aria-pressed=true]{background:#eee;color:#111;border-color:#eee}
+.smap{padding:12px 14px}
+.ttl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:baseline;margin-bottom:4px}
+.ttl b{font-size:16px}
+.ttl span{font-size:12px;color:var(--mut)}
+.ttl i{display:inline-block;width:18px;height:9px;border-radius:3px;background:#ffc400a0;border:1.5px dashed #e08a00;vertical-align:0;margin-right:4px}
+.smap svg{width:100%;height:auto;display:block;max-height:34vh}
+.smap .sl{font-size:10.5px;font-weight:700;fill:light-dark(#5a3f33,#f1ebe6)}
+#smap-t{font-size:14px;margin:4px 0 0;font-weight:700}
+.views{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.vh{font-size:13px;font-weight:700;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.chips button{min-height:40px;padding:0 14px;font-size:14px!important;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:12px}
+.info>div{padding:14px 18px}
+.info h3{margin:0 0 4px;font-size:15px;color:var(--acc2)}
+.info p{margin:0}
+.fem{margin-top:6px!important;color:var(--acc2);font-weight:700}
+.fem:empty{display:none}
+footer{padding-block:18px 28px;font-size:13px;color:var(--mut)}
+footer details{background:var(--soft);border-radius:14px;padding:10px 16px}
+footer summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:28px}
+footer p{margin:6px 0 0;max-width:70em}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.b3{height:56vh}.mon svg{max-height:40vh}.seg button{padding:0 14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<h1>エコーお手本サイト<small>プローブを動かして、見本と同じ画面が出る場所をさがします</small></h1>
+<div class="sw">
+<div class="seg" role="group" aria-label="体"><button id="sx-f" type="button" aria-pressed="true">女性</button><button id="sx-m" type="button" aria-pressed="false">男性</button></div>
+<div class="seg" role="group" aria-label="プローブ"><button id="md-h" type="button" aria-pressed="true">心臓</button><button id="md-a" type="button" aria-pressed="false">おなか</button></div>
+</div>
+</div>
+<div class="wrap"><div class="views" aria-label="お手本の位置"><span class="vh">お手本の位置</span><div class="chips" id="chips"></div></div></div>
+</header>
+<main><div class="wrap">
+<div class="stage">
+<section class="card body" aria-label="体とプローブ">
+<div class="b3" id="b3" tabindex="0" role="application" aria-label="座った人の3Dイラスト。体の上をドラッグするとプローブが動き、まわりをドラッグすると体が回ります"><div id="labs"></div><div class="mini" id="mini" aria-hidden="true"></div><p class="nogl" id="nogl" hidden>この端末では3D表示ができません。下の「お手本の位置」のボタンで断面を見られます。</p></div>
+<div class="tools"><div class="clk" id="clock" aria-live="polite"></div><button type="button" class="flip" id="flip">向きを<br>変える</button></div>
+<ul class="legend">
+<li><b>ドラッグ</b>：プローブと体が動く</li>
+<li><span class="dot"></span><b>白い丸</b>：正しい場所</li>
+<li><b>左上</b>：見本の画面</li>
+<li><b>向きを変える</b>：同じ場所で別の断面に</li>
+</ul>
+</section>
+<div class="side">
+<section class="mon" aria-label="エコー画面">
+<div class="mhead"><b id="vt"></b><span id="vs"></span></div>
+<svg id="scr" viewBox="-50 0 510 372" role="img" aria-label="エコー画面"></svg>
+<p class="st" id="st" aria-live="polite"></p><p class="hint" id="hint"></p>
+<div class="lv" id="lv" hidden>ビームの向き
+<button type="button" data-l="0">大動脈弁</button><button type="button" data-l="1">僧帽弁</button><button type="button" data-l="2">乳頭筋</button>
+</div>
+<div class="mhead m2"><b id="vt2"></b><span>英語の正式名称</span></div>
+<svg id="scr2" viewBox="-50 0 510 372" role="img" aria-label="エコー画面（英語の正式名称）"></svg>
+</section>
+<section class="card smap" aria-label="断面の位置">
+<div class="ttl"><b>どこを切っているか</b><span><i></i>超音波の断面　● プローブ</span></div>
+<svg id="smap" viewBox="30 0 240 200" role="img" aria-label="断面の位置の図"></svg><p id="smap-t"></p>
+</section>
+</div>
+</div>
+
+<div class="info">
+<div class="card"><h3>当て方</h3><p id="i-how"></p><p class="fem" id="i-fem"></p></div>
+<div class="card"><h3>見えるもの</h3><p id="i-see"></p></div>
+<div class="card"><h3>うまく出ている目安</h3><p id="i-tip"></p></div>
+</div>
+</div></main>
+<footer><div class="wrap"><details><summary>この画面について</summary>
+<p>画面はわかりやすくした模式図です。実際の画像はざらざらしていて、境界はもっとぼやけます。プローブの位置と向きがお手本に近いほど、はっきり映るようにしています。</p>
+<p>断面は資料の12枚（心臓6枚、おなか6枚）に合わせています。おなかの縦の断面は、資料の絵と同じく頭側が画面右になるようにしています。</p>
+<p>プローブの青い印がマーカーです。画面の「●」の側がマーカー側です。施設や装置の設定で左右が逆のこともあります。黄色い扇形はプローブの面の真ん中から出る超音波の範囲です。</p>
+<p>座ったままでも当てられますが、心尖部は左を下にして横になる（左側臥位）と出やすく、おなかはあお向けのほうが安定します。</p>
+</details></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const F='#000',W='#dedede',T='#6c6c6c',M='#575757',L='#7d7d7d',B='#f2f2f2',P2='#9c9c9c';
+const E=(cx,cy,rx,ry,f,r=0,st='',sw=0)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}"${r?` transform="rotate(${r} ${cx} ${cy})"`:''}${st?` stroke="${st}" stroke-width="${sw}"`:''}/>`;
+const C=(cx,cy,r,f,st,sw)=>E(cx,cy,r,r,f,0,st,sw);
+const P=(d,f,st='',sw=0)=>`<path d="${d}" fill="${f||'none'}"${st?` stroke="${st}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"`:''}/>`;
+const VS=(d,w)=>P(d,0,W,w+5)+P(d,0,F,w);
+const SH=d=>`<path d="${d}" fill="rgba(0,0,0,.82)"/>`;
+
+let lvl=1;
+const V={
+plax:{tf:[.65,70],o:['heart','aorta'],g:'h',n:'傍胸骨左縁 長軸像',p:'s',sp:'ps',a:-150,d:15,lt:'心尖部側',rt:'心基部側',
+how:'胸骨のすぐ左、第3〜4肋間に当てます。マーカー（ライト）を10時の方向、被験者の右肩に向けます。',
+fem:'乳房が胸骨の近くにかかるときは、少し外側に寄せてもらいます。',
+see:'右室、心室中隔、左室、左室後壁、大動脈弁、大動脈、左房、僧帽弁、下行大動脈。',
+tip:'中隔と左室後壁がほぼ水平に並び、大動脈弁と僧帽弁が同時に見えればOK。息を吐いて止めると肺がよけて見やすくなります。',
+draw:()=>({bg:M,s:
+P('M60,72 Q200,56 330,84 L330,108 Q200,98 50,112 Z',F)+
+P('M288,102 Q350,96 430,102 L430,160 Q350,160 288,166 Z',F)+
+P('M288,102 Q350,96 430,102',0,W,3)+P('M288,166 Q350,160 430,160',0,W,3)+
+P('M292,108 L306,132 M292,160 L306,135',0,W,3)+
+P('M25,142 Q140,128 288,150 Q278,200 240,216 Q130,228 25,208 Z',F)+
+E(350,212,58,44,F)+
+P('M290,168 L238,190',0,W,4)+P('M292,236 L256,208',0,W,4)+
+P('M20,250 Q150,252 300,264 Q370,272 430,270',0,W,4)+
+C(286,286,15,F,W,2),
+L:[['右室|Right ventricle',195,86],['心室中隔|Septal wall',130,121],['左室|Left ventricle',120,178],['左室後壁|LV posterior wall',120,236],['大動脈|Aorta',380,132],['大動脈弁|Aortic valve',298,134,320,186],['左房|Left atrium',352,214],['僧帽弁|Mitral valve',262,200,220,198]]})},
+psax:{tf:[1,20],o:['heart'],g:'h',n:'傍胸骨左縁 短軸像',p:'s',sp:'ps',a:-30,d:15,lt:'被験者の右',rt:'被験者の左',lv:1,
+how:'長軸像の場所のまま、プローブを時計回りに約90〜120°回して、マーカー（ライト）を2時の方向、被験者の左肩に向けます。',
+fem:'乳房が胸骨の近くにかかるときは、少し外側に寄せてもらいます。',
+see:'大動脈弁レベルでは3枚の弁尖、右房、左房、右室流出路、肺動脈。僧帽弁レベルでは開く僧帽弁。乳頭筋レベルでは丸い左室と2本の乳頭筋。',
+tip:'ビームを右肩側に向けると大動脈弁、左わき腹側に向けるほど僧帽弁、乳頭筋のレベルに変わります。左室がまん丸に見えればOK（楕円なら斜めに切れています）。',
+draw:()=>lvl===0?{bg:T,s:
+P('M70,152 Q88,70 200,62 Q292,62 320,120 L294,138 Q270,97 200,97 Q126,99 108,162 Z',F)+
+P('M294,138 L320,120 Q352,152 362,218 L332,224 Q324,172 294,138 Z',F)+
+P('M300,124 L312,134 M318,120 L310,134',0,W,3)+
+C(200,166,40,F,W,3)+P('M200,166 L234,146 M200,166 L166,146 M200,166 L200,206',0,W,3)+
+E(205,260,70,38,F)+E(104,226,48,45,F)+
+P('M76,182 L98,166 M120,170 L104,160',0,W,3),
+L:[['右室|Right ventricle',200,80],['肺動脈弁|Pulmonary valve',308,130,372,108],['大動脈弁|Aortic valve',200,166,200,232],['左房|Left atrium',205,272],['右房|Right atrium',104,232],['三尖弁|Tricuspid valve',96,168,52,150]]}
+:lvl===1?{bg:T,s:
+P('M60,252 Q40,120 165,72 Q235,55 288,82 L272,98 Q226,88 182,100 Q96,135 102,258 Z',F)+
+C(215,195,94,M)+C(215,195,72,F)+
+P('M158,182 Q215,150 272,182',0,W,4)+P('M158,206 Q215,236 272,206',0,W,4),
+L:[['右室|Right ventricle',95,150],['左室|Left ventricle',215,195,330,120],['僧帽弁|Mitral valve',215,222,215,282]]}
+:{bg:T,s:
+P('M60,252 Q40,120 165,72 Q235,55 288,82 L272,98 Q226,88 182,100 Q96,135 102,258 Z',F)+
+C(215,198,96,M)+C(215,198,68,F)+
+E(262,238,17,13,M,-35)+E(166,240,17,13,M,35),
+L:[['右室|Right ventricle',95,150],['左室|Left ventricle',215,186],['前乳頭筋|Anterior papillary muscle',262,238,330,292],['後乳頭筋|Posterior papillary muscle',166,240,110,300]]},
+},
+a4c:{tf:[1,0],o:['heart'],g:'h',n:'心尖部 四腔像',p:'s',sp:'ap',a:0,d:16,lt:'被験者の右',rt:'被験者の左',
+how:'心尖拍動を触れる場所（左の第5肋間、乳頭線のあたり）に当てます。マーカー（ライト）は3時の方向、被験者の左に向けます。ビームは右肩へ向けます。',
+fem:'乳房の下から当てます。被験者に左の乳房を少し持ち上げてもらうと当てやすいです。',
+see:'左室、右室、左房、右房の4つの部屋と、心室中隔、心房中隔、僧帽弁、三尖弁。',
+tip:'心尖部が画面の上の真ん中にきて、中隔がまっすぐ縦に立てばOK。三尖弁は僧帽弁より少し心尖寄りに付きます。',
+draw:()=>({bg:M,s:
+P('M212,55 Q296,76 300,228 L214,232 Q214,140 212,55 Z',F)+
+P('M192,62 Q120,110 105,214 L190,212 Q190,140 192,62 Z',F)+
+P('M132,190 L186,170',0,'#8a8a8a',5)+
+P('M216,232 L246,206 M298,228 L268,210',0,W,4)+P('M190,212 L168,192 M108,214 L134,198',0,W,4)+
+E(258,284,48,40,F)+E(145,280,45,42,F)+
+P('M232,320 L224,344 M288,318 L298,342',0,F,9),
+L:[['心尖部',203,50,140,34],['左室|Left ventricle',258,150],['右室|Right ventricle',150,150],['左房|Left atrium',258,288],['右房|Right atrium',145,284],['僧帽弁|Mitral valve',258,210,330,196],['三尖弁|Tricuspid valve',150,200,74,214]]})},
+a2c:{tf:[1,0],o:['heart'],g:'h',n:'心尖部 二腔像',p:'s',sp:'ap',a:-60,d:16,lt:'',rt:'',
+how:'四腔像の場所のまま、プローブを反時計回りに約60°回して、マーカー（ライト）を1時の方向に向けます。',
+fem:'乳房の下から当てます。被験者に左の乳房を少し持ち上げてもらうと当てやすいです。',
+see:'左室と左房、そのあいだの僧帽弁。右室と右房は見えなくなります。',
+tip:'右の部屋が消えて、左室と左房だけが縦に並べばOK。左室の前壁と下壁が左右に見えます。',
+draw:()=>({bg:M,s:
+P('M200,55 Q286,92 278,232 L122,232 Q114,92 200,55 Z',F)+
+P('M124,232 L162,212 M276,232 L238,212',0,W,4)+
+E(200,290,66,44,F),
+L:[['心尖部',203,52,140,34],['左室|Left ventricle',200,150],['僧帽弁|Mitral valve',250,220,330,206],['左房|Left atrium',200,292]]})},
+aorta:{tf:[1,0],o:['aorta','liver','heart'],g:'a',n:'心窩部 縦（大動脈）',p:'c',sp:'ep',a:-90,d:16,lt:'足側',rt:'頭側',
+how:'みぞおちの正中に縦に当てます。',
+see:'手前に肝臓、右上に心臓。奥を大動脈が横に走り、腹腔動脈と上腸間膜動脈が前に向かって出ます。',
+tip:'腹腔動脈が先に出て、そのすぐ足側から上腸間膜動脈が出て大動脈と並んで走ればOK。拍動しているのが大動脈です。',
+draw:()=>({bg:'#5e5e5e',s:
+P('M60,30 L300,30 Q262,110 190,152 Q120,184 20,200 Z',L)+
+E(330,122,50,58,'#333',0,W,3)+
+P('M-60,232 Q200,226 460,214 L460,248 Q200,262 -60,268 Z',F)+
+P('M-60,232 Q200,226 460,214',0,W,3)+P('M-60,268 Q200,262 460,248',0,W,3)+
+VS('M272,226 Q268,198 290,184 M290,184 L316,178 M290,184 L284,166',8)+
+VS('M236,228 Q230,206 200,202 Q120,200 40,208',7)+
+P('M-60,304 Q10,312 56,306 M76,306 Q136,316 188,309 M208,311 Q268,321 328,316 M348,317 Q400,325 460,321',0,B,7)+
+SH('M-60,316 L460,322 L460,400 L-60,400 Z'),
+L:[['肝臓|Liver',130,90],['心臓|Cardio',330,122],['腹腔動脈|Celiac artery',300,181,370,150],['上腸間膜動脈|Superior mesenteric artery',120,204,120,165],['大動脈|Aorta',90,250]]})},
+ivcL:{tf:[1,0],o:['ivc','liver','hv'],g:'a',n:'心窩部 縦（下大静脈）',p:'c',sp:'epr',a:-90,d:16,lt:'足側',rt:'頭側',
+how:'みぞおちの正中より少し右に縦に当てます。',
+see:'肝臓の奥を下大静脈が横に走り、そこへ肝静脈が合流します。',
+tip:'肝静脈が下大静脈に入るところまで見えればOK。息を吸うと下大静脈が細くなります。',
+draw:()=>({bg:L,s:
+P('M-60,180 Q200,174 400,170 Q440,170 460,172 L460,206 Q200,208 -60,216 Z',F)+
+P('M-60,180 Q200,174 460,172',0,W,3)+P('M-60,216 Q200,208 460,206',0,W,3)+
+P('M70,64 Q180,122 270,172',0,F,12)+P('M232,118 Q256,150 276,172',0,F,7)+
+P('M312,208 Q326,282 372,282 Q416,278 420,208 Z',F),
+L:[['肝臓|Liver',110,100],['肝静脈|Hepatic vein',180,120,300,84],['下大静脈|Inferior vena cava',100,196,100,250]]})},
+pv:{tf:[1,0],o:['pv','liver','ivc'],g:'a',n:'心窩部 横（門脈臍部）',p:'c',sp:'epu',a:0,d:16,lt:'被験者の右',rt:'被験者の左',
+how:'みぞおちのやや上に横に当て、少し頭側にあおります。',
+see:'肝臓の中を門脈が斜めに走り、左の先で丸くふくらむ臍部になります。その奥に下大静脈。',
+tip:'門脈が「く」の字に曲がって臍部が丸く見えればOK。門脈の壁は明るく見えます。',
+draw:()=>({bg:L,s:
+P('M10,292 Q150,232 320,190 L332,212 Q160,252 30,314 Z',F,W,2)+
+P('M40,252 Q170,204 312,188',0,F,8)+
+E(346,192,30,24,F,0,W,2)+
+P('M268,140 Q310,126 352,140',0,W,3)+
+E(250,268,26,20,F,0,W,2)+
+SH('M-60,330 Q200,300 460,330 L460,400 L-60,400 Z'),
+L:[['肝臓|Liver',150,90],['門脈|Portal vein',90,268,40,330],['臍部|Umbilical portion',346,192,380,130],['下大静脈|Inferior vena cava',250,268,250,320]]})},
+rk:{tf:[1,0],o:['liver','gb','kidR'],g:'a',n:'右肋間（胆のう・右腎）',p:'c',sp:'ric',a:-90,d:16,lt:'足側',rt:'頭側',
+how:'右のわき腹の肋骨の間に当てます。肋骨に沿って少し斜めにします。',
+see:'手前に肝臓、その下に胆のう（丸く黒い袋）、奥に右腎の長軸。',
+tip:'肝臓の縁に胆のう、その奥に右腎が並べばOK。息を吸って止めると肝臓が下がって見やすくなります。',
+draw:()=>({bg:'#555',s:
+P('M-60,20 L460,20 L460,178 Q300,190 200,206 Q100,222 -60,242 Z',L)+
+P('M-60,242 Q100,222 200,206 Q300,190 460,178',0,W,3)+
+E(340,202,28,26,F,0,W,2)+
+P('M330,228 L360,300 L300,300 Z','rgba(255,255,255,.12)')+
+E(200,268,96,42,'#585858',5,W,3)+E(200,269,56,14,'#cfcfcf',5),
+L:[['肝臓|Liver',120,92],['胆のう|Gallbladder',340,202,400,148],['右腎|Right kidney',200,268,200,332]]})},
+lk:{tf:[1,0],o:['kidL','spl'],g:'a',n:'左肋間（脾臓・左腎）',p:'c',sp:'lic',a:-90,d:16,lt:'足側',rt:'頭側',
+how:'左のわき腹の、右より背中寄りで少し上に当てます。',
+see:'右上に三日月形の脾臓、その足側に左腎の長軸。',
+tip:'右側より背中側を狙うのがコツです。肋骨の影はプローブを肋骨に沿わせてよけます。',
+draw:()=>({bg:'#555',s:
+E(170,242,120,56,'#585858',-14,W,3)+E(170,244,66,18,'#cfcfcf',-14)+
+P('M250,118 Q302,88 342,130 Q372,192 332,262 Q302,292 282,262 Q312,202 272,160 Q242,142 250,118 Z','#8a8a8a',W,2),
+L:[['左腎|Left kidney',150,246,80,310],['脾臓|Spleen',322,172,400,110]]})},
+panc:{tf:[1,0],o:['panc','sv','aorta','ivc'],g:'a',n:'心窩部 横（膵臓）',p:'c',sp:'ep',a:0,d:16,lt:'被験者の右',rt:'被験者の左',
+how:'みぞおちに横に当てます。',
+see:'肝臓の奥に膵臓、その背中側に脾静脈。さらに奥に上腸間膜動脈、大動脈、下大静脈、いちばん奥に背骨。',
+tip:'脾静脈が膵臓を探す目印です。胃のガスで隠れるときは、息を吸っておなかをふくらませると見やすくなります。',
+draw:()=>({bg:'#5e5e5e',s:
+P('M90,30 L440,30 L440,58 Q330,66 300,90 Q340,104 372,110 L366,130 Q290,130 250,104 Q196,96 166,126 Q128,170 84,212 Z',L)+
+P('M230,152 Q300,132 360,140 Q394,150 376,168 Q320,176 260,180 Q232,178 230,152 Z',P2)+
+P('M240,178 Q310,178 374,168',0,F,7)+
+C(268,202,8,F,'#d8d8d8',4)+C(285,242,20,F,W,3)+E(180,226,24,15,F)+
+P('M120,302 Q200,302 250,272 Q285,256 320,272 Q370,302 440,302',0,B,7)+C(285,292,7,F,W,2)+
+SH('M110,308 Q200,308 250,280 Q285,264 320,280 Q370,308 450,308 L460,400 L100,400 Z'),
+L:[['肝臓|Liver',160,60],['膵臓|Pancreas',300,154,350,96],['脾静脈|Splenic vein',350,172,410,212],['上腸間膜動脈|Superior mesenteric artery',268,202,150,170],['大動脈|Aorta',285,242,360,262],['下大静脈|Inferior vena cava',180,226,100,268],['椎体|Back bone',285,268,285,338]]})}
+};
+const FS='M200,8 L-18.5,268.4 A340 340 0 0 0 418.5,268.4 Z';
+const FC='M103.6,1.7 L-45.5,307.3 A560 560 0 0 0 445.5,307.3 L296.4,1.7 A220 220 0 0 1 103.6,1.7 Z';
+function inside(x,y,c){if(c){const dx=x-200,dy=y+196,r=Math.hypot(dx,dy),a=Math.abs(Math.atan2(dx,dy))*180/Math.PI;return r>=220&&r<=560&&a<=26}
+ const dx=x-200,dy=y-8,r=Math.hypot(dx,dy),a=Math.abs(Math.atan2(dx,dy))*180/Math.PI;return dy>0&&r<=340&&a<=40}
+
+const SMC={heart:'#f6b9b2',lv:'#f2a9a1',rv:'#c9d6f0',ra:'#b8c8ea',la:'#f3c3bd',aorta:'#db6f73',pa:'#8fa8d8',liver:'#d9897d',gb:'#bfd27c',stom:'#f0a7a0',spl:'#a993cc',kidR:'#bda0d6',kidL:'#bda0d6',ivc:'#95aad6',pv:'#a9b7e0',sv:'#a9b7e0',panc:'#f2d07e'};
+const SMH={plax:['rv','lv','la','aorta'],psax0:['rv','ra','la','aorta','pa'],psax1:['rv','lv'],psax2:['rv','lv'],a4c:['rv','lv','ra','la'],a2c:['lv','la']};
+function smap(){
+ const k=MT.v||MT.near,v=V[k],h=v.g==='h',key=k==='psax'?'psax'+lvl:k;
+ const on=h?SMH[key]:v.o,op=id=>on.includes(id)?1:.28;
+ const sh=(id,s,tx)=>`<g opacity="${op(id)}">${s.replace(/F/g,SMC[id])}${tx?`<text x="${tx[0]}" y="${tx[1]}" class="sl">${tx[2]}</text>`:''}</g>`;
+ const pth=(id,d,tx)=>sh(id,`<path d="${d}" fill="F" stroke="#9a6f5c" stroke-width="1.3"/>`,tx);
+ const tube=(id,d,w,tx)=>sh(id,`<path d="${d}" fill="none" stroke="#9a6f5c" stroke-width="${w+2.6}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="F" stroke-width="${w}" stroke-linecap="round"/>`,tx);
+ let s='',cut='',pr=null;
+ const band=(x1,y1,x2,y2,dim)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffc400" stroke-opacity="${dim?.18:.5}" stroke-width="12" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e08a00" stroke-width="${dim?1.2:2.4}" stroke-dasharray="${dim?'3 4':'7 4'}"/>`;
+ const fan=(x,y,ang,ha,len)=>{const a1=(ang-ha)*Math.PI/180,a2=(ang+ha)*Math.PI/180,p=(a)=>`${(x+Math.cos(a)*len).toFixed(1)},${(y+Math.sin(a)*len).toFixed(1)}`;
+  return `<path d="M${x},${y} L${p(a1)} A${len},${len} 0 0,1 ${p(a2)} Z" fill="#ffc400" fill-opacity=".32" stroke="#e08a00" stroke-width="2.2" stroke-dasharray="7 4"/>`};
+ if(h){
+  s=pth('la','M152,66 Q176,52 200,64 Q206,80 186,86 Q160,88 152,66Z',[208,77,'左房'])
+   +pth('lv','M184,80 Q214,84 232,118 Q244,150 236,176 Q208,170 186,150 Q168,126 170,96Z',[212,140,'左室'])
+   +pth('rv','M118,92 Q150,80 184,86 Q174,112 186,148 Q196,164 206,170 Q176,178 150,166 Q122,150 118,92Z',[152,138,'右室'])
+   +pth('ra','M84,96 Q86,66 116,68 Q136,74 132,104 Q128,140 102,142 Q82,132 84,96Z',[96,108,'右房'])
+   +tube('aorta','M150,92 Q146,58 152,40 Q160,22 182,24',13,[112,27,'大動脈'])
+   +tube('pa','M166,86 Q172,64 190,56',10,[194,58,'肺動脈']);
+  const A=[158,88],D=[.636,.772],P=[-.772,.636],at=t=>[A[0]+D[0]*95*t,A[1]+D[1]*95*t];
+  if(k==='plax'){cut=band(A[0]-D[0]*60,A[1]-D[1]*60,A[0]+D[0]*125,A[1]+D[1]*125);pr=at(.45)}
+  else if(k==='psax'){[.06,.38,.66].forEach((t,i)=>{const c=at(t);cut+=band(c[0]-P[0]*62,c[1]-P[1]*62,c[0]+P[0]*62,c[1]+P[1]*62,i!==lvl)});pr=at([.06,.38,.66][lvl])}
+  else if(k==='a4c'){cut=fan(234,180,-125,30,160);pr=[234,180]}
+  else if(k==='a2c'){cut=fan(234,180,-117,14,150);pr=[234,180]}
+ }else{
+  s=`<path d="M40,0 L40,200 M260,0 L260,200" stroke="#cdb7a6" stroke-width="2"/><path d="M46,58 Q150,108 254,58" fill="none" stroke="#cdb7a6" stroke-width="2" stroke-dasharray="5 4"/>`
+   +pth('kidR','M86,112 Q100,108 106,124 Q110,146 100,158 Q86,160 82,140 Q80,120 86,112Z',[60,176,'右腎'])
+   +pth('kidL','M204,104 Q218,100 222,118 Q224,140 212,148 Q200,148 198,128 Q198,110 204,104Z',[214,168,'左腎'])
+   +pth('spl','M236,60 Q256,58 260,78 Q258,98 244,100 Q236,84 236,60Z',[242,52,'脾臓'])
+   +pth('liver','M44,40 Q100,28 186,40 Q196,50 176,66 Q140,86 100,110 Q70,118 54,104 Q40,80 44,40Z',[74,64,'肝臓'])
+   +tube('ivc','M136,32 L136,196',11,[112,190,'下大静脈'])
+   +tube('aorta','M162,14 L162,196',9,[168,190,'大動脈'])
+   +pth('gb','M78,96 Q88,92 92,104 Q94,116 84,118 Q76,112 78,96Z',[66,132,'胆のう'])
+   +pth('stom','M180,48 Q206,40 226,58 Q236,84 222,108 Q198,124 172,112 Q188,100 196,84 Q198,66 180,48Z',[204,74,'胃'])
+   +tube('sv','M232,96 Q190,106 150,114',4)
+   +pth('panc','M118,114 Q130,106 150,110 Q196,104 236,92 Q240,100 234,104 Q196,118 150,124 Q132,132 118,128 Q112,120 118,114Z',[190,132,'膵臓'])
+   +tube('pv','M150,114 Q130,100 110,84 M120,92 Q118,74 128,66',6,[122,58,'門脈']);
+  if(on.includes('heart'))s=`<g><path d="M120,0 Q150,18 190,0Z" fill="#f6b9b2" stroke="#9a6f5c"/><text x="196" y="12" class="sl">心臓</text></g>`+s;
+  const L={aorta:[162,18,162,150,162,34],ivcL:[136,24,136,150,136,40],pv:[56,74,236,74,136,74],panc:[56,114,248,114,150,114],rk:[54,58,116,166,62,72],lk:[268,52,202,152,262,62]}[k];
+  if(L){cut=band(L[0],L[1],L[2],L[3]);pr=[L[4],L[5]]}
+ }
+ const pm=pr?`<g transform="translate(${pr[0]},${pr[1]})"><circle r="6.5" fill="${h?'#f5a9b8':'#9fd8c6'}" stroke="#7a5446" stroke-width="1.6"/><circle r="2" fill="#7a5446"/></g>`:'';
+ $('smap').innerHTML=s+cut+pm;
+
+ const NJ={lv:'左室',rv:'右室',ra:'右房',la:'左房',aorta:'大動脈',pa:'肺動脈',heart:'心臓',liver:'肝臓',gb:'胆のう',stom:'胃',spl:'脾臓',kidR:'右腎',kidL:'左腎',ivc:'下大静脈',pv:'門脈',sv:'脾静脈',panc:'膵臓'};
+ $('smap-t').textContent='この断面が通るところ：'+on.map(i=>NJ[i]).join('・');
+}
+let cur='plax',sex='f',mode='h';const quiz=false,rev=new Set();
+const $=id=>document.getElementById(id);
+const scr=$('scr');
+const SPD={ps:[40,12],ap:[31,36],ep:[20,0],epu:[26,-4],epr:[21,-16],ric:[27,-70],lic:[28,105]};
+const TILT={plax:[0,0],a4c:[.7,-.6],a2c:[.7,-.4],aorta:[0,0],ivcL:[.2,0],pv:[.4,0],panc:[0,0],rk:[0,0],lk:[.2,0]};
+const TPS=[[.35,-.3],[0,0],[-.3,.3]];
+const PROF={m:[[15,0],[15.6,6],[15.3,16],[15,24],[16,32],[17.2,40],[18.2,48],[18.6,52],[17.6,54.6],[13,56.8],[5.8,58.4],[5.2,62]],
+ f:[[17.2,0],[17.8,5],[15.6,13],[12.6,22],[13.6,30],[14.6,38],[14.8,45],[15,49.5],[14.2,52.5],[10.6,55],[4.9,57],[4.4,61]]};
+const ZS=.62;
+const ONAME={heart:'心臓',liver:'肝臓',gb:'胆のう',stom:'胃',spl:'脾臓',panc:'膵臓',kidR:'右腎',kidL:'左腎',aorta:'大動脈',ivc:'下大静脈',pv:'門脈',sv:'脾静脈',hv:'肝静脈',lung:'肺',si:'小腸',li:'大腸'};
+const rad=y=>{const p=PROF[sex];if(y<=p[0][1])return p[0][0];for(let i=1;i<p.length;i++)if(y<=p[i][1]){const [r0,y0]=p[i-1],[r1,y1]=p[i];return r0+(r1-r0)*(y-y0)/(y1-y0)}return p[p.length-1][0]};
+const wrapA=d=>((d+180)%360+360)%360-180;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const PS={y:40,phi:12,a:-130};
+let MT={v:'plax',q:1,dx:0,rot:0};
+const place=(k,l)=>{const v=V[k],[y,p]=SPD[v.sp];PS.y=y+(k==='psax'&&l!==undefined?(1-l)*2.4:0);PS.phi=p;PS.a=v.a;mode=v.g};
+try{const s=JSON.parse(localStorage.getItem('echo-sim')||'{}');if(s.x==='m')sex='m';if(V[s.v])place(s.v);}catch(e){}
+const save=()=>{try{localStorage.setItem('echo-sim',JSON.stringify({v:MT.v||cur,x:sex}))}catch(e){}};
+
+function match(){
+ const r=rad(PS.y),c=[];
+ for(const k in V){const v=V[k];if(v.g!==mode)continue;const [ty,tp]=SPD[v.sp];
+  const dy=PS.y-ty,arc=r*(PS.phi-tp)*Math.PI/180*.8;c.push({k,dy,arc,dist:Math.hypot(dy,arc),da:Math.abs(wrapA(PS.a-v.a))})}
+ const dm=Math.min(...c.map(o=>o.dist)),near=c.filter(o=>o.dist<dm+.01).sort((a,b)=>a.da-b.da),b=near[0];
+ PS.a=V[b.k].a;let d=b.dist;if(b.k==='psax'){lvl=b.dy>1.2?0:b.dy<-1.2?2:1;d=Math.hypot(Math.max(0,Math.abs(b.dy)-3.6),b.arc)}
+ b.q=Math.max(0,1-d/4);b.alts=near.length;
+ const a=PS.a*Math.PI/180,along=b.arc*Math.cos(a)-b.dy*Math.sin(a);
+ return {v:b.q>0?b.k:null,near:b.k,q:b.q,dy:b.dy,arc:b.arc,da:0,alts:b.alts,dx:clamp((mode==='a'?1:-1)*along*14,-120,120),rot:0};
+}
+function turn(){const sp=V[MT.near].sp,ks=Object.keys(V).filter(k=>V[k].g===mode&&V[k].sp===sp);if(ks.length<2)return;
+ PS.a=V[ks[(ks.indexOf(MT.near)+1)%ks.length]].a;upd()}
+
+function lungDraw(c){
+ const o=c?[200,-196]:[200,8],r0=c?220:0,h=(c?26:40)*Math.PI/180;let s='';
+ for(let i=0;i<5;i++){const r=r0+44+i*64,x1=o[0]-r*Math.sin(h),x2=o[0]+r*Math.sin(h),y=o[1]+r*Math.cos(h);
+  s+=P(`M${x1},${y} A${r} ${r} 0 0 0 ${x2},${y}`,0,i?`rgba(235,235,235,${.6-i*.11})`:'#ececec',i?4:6)}
+ s+=SH(c?'M128,10 L170,10 L120,400 L40,400 Z':'M200,8 L150,360 L100,360 Z');
+ return {bg:'#363636',s,L:[]};
+}
+
+const EN={'心尖部':'Apex','心室中隔|Septal wall':'Interventricular septum','左室後壁|LV posterior wall':'Left ventricular posterior wall','心臓|Cardio':'Heart','腹腔動脈|Celiac artery':'Celiac trunk','椎体|Back bone':'Vertebral body','臍部|Umbilical portion':'Umbilical portion of the portal vein','門脈|Portal vein':'Portal vein','前乳頭筋|Anterior papillary muscle':'Anterior papillary muscle','後乳頭筋|Posterior papillary muscle':'Posterior papillary muscle'};
+const enName=t=>EN[t]||t.split('|')[1]||t;
+function screen(sm){
+ const c=mode==='a',fan=c?FC:FS,top=c?24:8,ok=!!MT.v&&MT.q>=.05,v=ok?V[MT.v]:null;
+ const dr=ok?v.draw():lungDraw(c),[k,dy]=ok?v.tf:[1,0];
+ const mp=(x,y)=>[200+(x-200)*k,top+(y-top)*k+dy];
+ const er=ok?`rotate(${MT.rot.toFixed(1)} 200 ${top}) translate(${MT.dx.toFixed(1)} 0)`:'';
+ const tfs=`translate(0 ${dy}) translate(200 ${top}) scale(${k}) translate(-200 ${-top})`;
+ const fade=ok?Math.min(1,(1-MT.q)*1.2):0;
+ const labs=en=>{let lab='';if(ok&&MT.q>=.6)dr.L.forEach(l=>{const [t,ax0,ay0,tx0,ty0]=l;const [ax,ay]=mp(ax0,ay0);if(!inside(ax,ay,c))return;
+  const tx=tx0===undefined?undefined:Math.min(372,Math.max(28,mp(tx0,ty0)[0])),ty=tx0===undefined?undefined:Math.min(360,Math.max(30,mp(tx0,ty0)[1])),X=tx??ax,Y=ty??ay;
+  if(tx!==undefined)lab+=`<line x1="${X}" y1="${Y}" x2="${ax}" y2="${ay}" stroke="#ffd400" stroke-width="1.4"/><circle cx="${ax}" cy="${ay}" r="3" fill="#ffd400"/>`;
+  if(en){const nm=enName(t),w=nm.split(' ');let ln=[nm];if(nm.length>24){let h=0,c=0;for(let i=0;i<w.length;i++){c+=w[i].length+1;if(c>=nm.length/2){h=i+1;break}}ln=[w.slice(0,h).join(' '),w.slice(h).join(' ')]}
+   lab+=`<text x="${X}" y="${Y+5-(ln.length-1)*8}" font-size="14" font-weight="700" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke" text-anchor="middle">${ln.map((q,i)=>`<tspan x="${X}" dy="${i?16:0}">${q}</tspan>`).join('')}</text>`}
+  else{const [jp,e]=t.split('|');lab+=`<text x="${X}" y="${Y+5}" font-size="15" font-weight="700" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke" text-anchor="middle">${jp}</text>`+(e?`<text x="${X}" y="${Y+20}" font-size="11" fill="#ffe7a3" stroke="#000" stroke-width="3" paint-order="stroke" text-anchor="middle">${e}</text>`:'')}});return lab};
+ const dep=ok?v.d:(c?16:15);
+ let tk='';for(let n=1;n<=dep;n++){const y=top+340*n/dep;tk+=`<line x1="${n%5?448:442}" y1="${y}" x2="454" y2="${y}" stroke="#888" stroke-width="1.5"/>`;if(n%5===0)tk+=`<text x="440" y="${y+4}" font-size="12" fill="#999" text-anchor="end">${n}</text>`}
+ const sides=en=>{if(!ok)return['',''];const m={'足側':'Caudal','頭側':'Cranial','被験者の右':'Patient right','被験者の左':'Patient left','心尖部側':'Apex side','心基部側':'Base side'};return en?[m[v.lt]||v.lt,(m[v.rt]||v.rt)+' ●']:[v.lt,v.rt+' ●']};
+ const mk=(en,x)=>{const [lt,rt]=sides(en);return `<defs><clipPath id="cp${x}"><path d="${fan}"/></clipPath>
+ <filter id="sp${x}" filterUnits="userSpaceOnUse" x="-50" y="0" width="510" height="372"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComposite in="SourceGraphic" in2="g" operator="arithmetic" k1="1.5" k2=".28" k3="0" k4="0"/></filter>
+ <linearGradient id="tg${x}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
+ <g clip-path="url(#cp${x})"><g filter="url(#sp${x})"><rect x="-60" y="-80" width="540" height="480" fill="${dr.bg}"/><g transform="${er}"><g transform="${tfs}">${dr.s}</g></g><rect x="-60" y="-80" width="540" height="480" fill="${dr.bg}" opacity="${fade.toFixed(2)}"/></g><path d="${fan}" fill="url(#tg${x})"/></g>
+ <path d="${fan}" fill="none" stroke="#2c2c2c" stroke-width="1.5"/>${tk}
+ <text x="-44" y="18" font-size="13" fill="#bdbdbd">${lt}</text><text x="456" y="18" font-size="13" fill="#bdbdbd" text-anchor="end">${rt}</text>
+ <text x="456" y="368" font-size="12" fill="#888" text-anchor="end">cm</text><g transform="${er}">${sm?'':labs(en)}</g>`};
+ if(sm)return mk(false,'s');
+ scr.innerHTML=mk(false,'');$('scr2').innerHTML=mk(true,'2');
+ $('vt').textContent=ok&&MT.q>=.3?v.n+(MT.v==='psax'?'（'+PSN[lvl]+'）':''):'さがしています';
+ $('vs').textContent='今の画面・'+(c?'コンベックス':'セクタ')+'・深さ '+dep+' cm';
+ $('vt2').textContent=ok&&MT.q>=.3?(VEN[MT.v]+(MT.v==='psax'?' ('+PSE[lvl]+')':'')):'Searching';
+ $('lv').hidden=true;
+}
+
+const VEN={plax:'Parasternal long axis view',psax:'Parasternal short axis view',a4c:'Apical four chamber view',a2c:'Apical two chamber view',aorta:'Epigastric longitudinal scan (aorta)',ivcL:'Epigastric longitudinal scan (inferior vena cava)',pv:'Epigastric transverse scan (umbilical portion)',rk:'Right intercostal scan (gallbladder, right kidney)',lk:'Left intercostal scan (spleen, left kidney)',panc:'Epigastric transverse scan (pancreas)'};
+const PSE=['aortic valve level','mitral valve level','papillary muscle level'];
+const clk=a=>{let h=Math.round(3+a/30);h=((h%12)+12)%12;return h||12};
+const cdeg=a=>{const d=Math.round(wrapA(a+90));return d===0?'12時と同じ向き':(d>0?'12時から時計回りに':'12時から反時計回りに')+Math.abs(d)+'°'};
+const PSN=['大動脈弁レベル','僧帽弁レベル','乳頭筋レベル'];
+function status(){
+ const st=$('st'),hi=$('hint'),n=V[MT.near].n,parts=[];
+ if(MT.near==='psax'){if(Math.abs(MT.dy)>3.6)parts.push(MT.dy>0?'少し足側へ':'少し頭側へ')}
+ else if(Math.abs(MT.dy)>1.2)parts.push(MT.dy>0?'少し足側へ':'少し頭側へ');
+ if(Math.abs(MT.arc)>1.2)parts.push(MT.arc>0?'被験者の右へ':'被験者の左へ');
+ if(MT.q>=.8){st.className='st g';st.textContent=n+'がきれいに出ています';hi.textContent=[parts.length?'もっと良くするなら：'+parts.join('、'):'',MT.alts>1?'「向きを変える」で別の断面になります':'',MT.near==='psax'?'上下に少し動かすと高さが変わります':''].filter(Boolean).join('　')}
+ else if(MT.q>=.3){st.className='st m';st.textContent=n+'が出かかっています';hi.textContent='あと少し：'+parts.join('、')}
+ else if(MT.q>0){st.className='st n';st.textContent='よく見えません';hi.textContent='近いのは'+n+'。'+parts.join('、')}
+ else{st.className='st n';st.textContent='肺や骨の影で見えません';hi.textContent='白い丸に近づけてみてください'}
+}
+function info(){const v=V[MT.near];$('i-how').textContent=v.how+(v.how.includes('時の方向')?'':' マーカーは'+clk(v.a)+'時の方向です。');$('i-fem').textContent=sex==='f'&&v.fem?v.fem:'';$('i-see').textContent=v.see;$('i-tip').textContent=v.tip}
+const CH={h:[['plax'],['psax',0],['psax',1],['psax',2],['a4c'],['a2c']],a:[['aorta'],['ivcL'],['pv'],['rk'],['lk'],['panc']]};
+function chips(){$('chips').innerHTML=CH[mode].map(([k,l])=>`<button type="button" data-v="${k}"${l!==undefined?` data-l="${l}"`:''} aria-pressed="${MT.v===k&&MT.q>=.8&&(l===undefined||l===lvl)}">${k==='psax'?'短軸（'+PSN[l]+'）':V[k].n}</button>`).join('')}
+function upd(){MT=match();if(MT.v)cur=MT.v;upd3d();clockPanel();smap();sample();screen();{const sp=V[MT.near].sp;$('flip').onclick=turn;$('flip').disabled=Object.keys(V).filter(k=>V[k].g===mode&&V[k].sp===sp).length<2}status();info();chips();
+ for(const [id,on] of [['sx-f',sex==='f'],['sx-m',sex==='m'],['md-h',mode==='h'],['md-a',mode==='a']])$(id).setAttribute('aria-pressed',String(on));save()}
+let rq=0;const later=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;upd()})};
+
+const S3={yaw:.35,pitch:.12,dist:112,ok:false};
+function init3d(){
+ const box=$('b3');
+ try{if(!window.THREE)throw 0;const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));box.insertBefore(r.domElement,box.firstChild);S3.r=r}
+ catch(e){$('nogl').hidden=false;return}
+ const T=THREE;S3.ok=true;
+ S3.scene=new T.Scene();S3.camera=new T.PerspectiveCamera(38,1,1,1000);S3.t=new T.Vector3(0,30,6);
+ S3.scene.add(new T.HemisphereLight(0xffffff,0x9a8f88,1));
+ const dl=new T.DirectionalLight(0xffffff,.45);dl.position.set(40,90,120);S3.scene.add(dl);
+ S3.ray=new T.Raycaster();
+ new ResizeObserver(size).observe(box);
+ const pts=new Map();let moved=0,pinch=0,drag=false,onPr=false;
+ const ndc=e=>{const rc=box.getBoundingClientRect();return new T.Vector2((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1)};
+ const hitBody=e=>{if(!S3.torso)return null;S3.ray.setFromCamera(ndc(e),S3.camera);const h=S3.ray.intersectObjects([S3.torso,...S3.probe.children],false);return h[0]||null};
+ const moveTo=e=>{S3.ray.setFromCamera(ndc(e),S3.camera);const h=S3.ray.intersectObject(S3.torso,false)[0];if(!h)return;const p=S3.g.worldToLocal(h.point.clone());
+  PS.y=clamp(p.y,8,54);PS.phi=Math.atan2(p.x,p.z/ZS)*180/Math.PI;later()};
+ box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;
+  if(pts.size===1){const h=hitBody(e);drag=!!h;onPr=!!h&&h.object!==S3.torso;if(drag){if(!onPr)moveTo(e);box.style.cursor='grabbing'}}
+  else{drag=false;const [a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ box.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const [px,py]=pts.get(e.pointerId),dx=e.clientX-px,dy=e.clientY-py;pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+  if(pts.size===1){if(drag)moveTo(e);else{S3.yaw-=dx*.012;S3.pitch=clamp(S3.pitch+dy*.008,-.6,1.1);rd()}}
+  else if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)S3.dist=clamp(S3.dist*pinch/d,55,260);pinch=d;rd()}});
+ const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);onPr=false;if(pts.size<2)pinch=0;if(!pts.size){drag=false;box.style.cursor=''}};
+ box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+ box.addEventListener('wheel',e=>{e.preventDefault();S3.dist=clamp(S3.dist*(1+e.deltaY*.0012),55,260);rd()},{passive:false});
+ box.addEventListener('keydown',e=>{
+  if(e.shiftKey){const m={ArrowLeft:[0,-4],ArrowRight:[0,4],ArrowUp:[1,0],ArrowDown:[-1,0]}[e.key];if(m){e.preventDefault();PS.y=clamp(PS.y+m[0],8,54);PS.phi+=m[1];later()}return}
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();turn();return}
+  const k={ArrowLeft:[.2,0],ArrowRight:[-.2,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(k){e.preventDefault();S3.yaw+=k[0];S3.pitch=clamp(S3.pitch+k[1],-.6,1.1);rd()}});
+}
+function size(){if(!S3.ok)return;const box=$('b3'),w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;S3.r.setSize(w,h,false);S3.camera.aspect=w/h;S3.camera.updateProjectionMatrix();S3.fit=w/h<.85?1.25:1;rd()}
+
+function sweep(pts,rf,o={}){
+ const T=THREE,cv=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),n=o.seg||48,m=o.rs||18,fl=o.flat||1;
+ const fr=cv.computeFrenetFrames(n,false),pos=[],idx=[];
+ for(let i=0;i<=n;i++){const t=i/n,p=cv.getPointAt(t),N=fr.normals[i],B=fr.binormals[i],r=rf(t)*Math.pow(Math.sin(Math.PI*Math.min(Math.max(t,.002),.998)),.45);
+  for(let j=0;j<m;j++){const a=j/m*Math.PI*2,c=Math.cos(a)*r,s=Math.sin(a)*r*fl;pos.push(p.x+N.x*c+B.x*s,p.y+N.y*c+B.y*s,p.z+N.z*c+B.z*s)}}
+ for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=i*m+j,b=i*m+(j+1)%m,c=a+m,d=b+m;idx.push(a,c,b,b,c,d)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;
+}
+function blob(c,r,f,rot){
+ const T=THREE,g=new T.SphereGeometry(1,40,28),p=g.attributes.position,v=new T.Vector3(),e=new T.Euler(...(rot||[0,0,0]));
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const s=f?f(v.x,v.y,v.z):[1,1,1];v.set(v.x*r[0]*s[0],v.y*r[1]*s[1],v.z*r[2]*s[2]).applyEuler(e).add(new T.Vector3(...c));p.setXYZ(i,v.x,v.y,v.z)}
+ g.computeVertexNormals();return g;
+}
+function build(){
+ const T=THREE,g=new T.Group(),f=sex==='f';
+ const flat=c=>new T.MeshBasicMaterial({color:c});
+ const olm=(c,t=.45)=>{const m=new T.MeshBasicMaterial({color:c,side:T.BackSide});m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','vec4 mvPosition=modelViewMatrix*vec4(transformed,1.0);mvPosition.xyz+=normalize(normalMatrix*normal)*'+t.toFixed(2)+';gl_Position=projectionMatrix*mvPosition;')};m.customProgramCacheKey=()=>'ol'+t;return m};
+ S3.olm=olm;
+ const BR=0xb48a6e,BO=0x8c5f48,SK=flat(0xf9dcc6),SKO=olm(BO,.85),PA=flat(0xc9d3e0),PAO=olm(0x6f7f95,.75),ST=flat(0xe2c9ab),STO=olm(0x8c6f55,.7),SH=flat(0x9c8676),SHO=olm(0x5e4a3e,.7);
+ const add=(geo,m,o,pos,sc,rot)=>{const a=new T.Mesh(geo,m);if(pos)a.position.set(...pos);if(sc)a.scale.set(...sc);if(rot)a.rotation.set(...rot);g.add(a);
+  if(o){const b=new T.Mesh(geo,o);b.position.copy(a.position);b.scale.copy(a.scale);b.rotation.copy(a.rotation);g.add(b);a.userData.hull=b}return a};
+ const SPH=new T.SphereGeometry(1,32,20);
+ const ell=(m,o,rx,ry,rz,x,y,z,rot)=>add(SPH,m,o,[x,y,z],[rx,ry,rz],rot);
+ const limb=(a,b,r,m,o,ends=true,r2=r)=>{a=new T.Vector3(...a);b=new T.Vector3(...b);const d=b.clone().sub(a),len=d.length();
+  const c=new T.Mesh(new T.CylinderGeometry(r2,r,len,24),m);c.position.copy(a.clone().add(b).multiplyScalar(.5));c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());g.add(c);
+  if(o){const h=new T.Mesh(c.geometry,o);h.position.copy(c.position);h.quaternion.copy(c.quaternion);g.add(h);c.userData.hull=h}
+  if(ends){ell(m,o,r,r,r,a.x,a.y,a.z);ell(m,o,r2,r2,r2,b.x,b.y,b.z)}return c};
+ const lg=new T.LatheGeometry(PROF[sex].map(p=>new T.Vector2(p[0],p[1])),64);lg.scale(1,1,ZS);
+ S3.torso=add(lg,SK,SKO);
+ const pts=PROF[sex].filter(p=>p[1]<=10).map(p=>new T.Vector2(p[0]+.35,p[1]));pts.push(new T.Vector2(rad(9)+.35,9));pts.unshift(new T.Vector2(.01,-1),new T.Vector2(PROF[sex][0][0]+.35,-1));
+ const pg=new T.LatheGeometry(pts,64);pg.scale(1,1,ZS);add(pg,PA,PAO);
+ const sh=f?14.8:18.4,ar=f?3:3.9,fr=f?2.5:3.1;
+ for(const s of [-1,1]){
+  const S=[s*(sh-2.4),f?51:52.5,-.6],El=[s*(sh+4.6),68.5,-2.5],Wr=[s*6,77,-7.5];
+  ell(SK,SKO,ar+.9,ar+.5,ar+.4,S[0],S[1],S[2]);
+  limb(S,El,ar,SK,SKO,false,ar*.92);ell(SK,SKO,ar*.95,ar*.95,ar*.95,...El);limb(El,Wr,fr,SK,SKO,false,fr*.85);
+  ell(SK,SKO,2.6,3.6,1.8,s*4.6,78.5,-8.4,[.5,0,s*.6]);
+  limb([s*(f?9:8.4),3.5,1],[s*(f?9.6:9.2),5,38],f?7.8:7.2,PA,PAO);limb([s*9.6,5,38],[s*9.6,-38,40],f?5:5.4,PA,PAO);
+  ell(SH,SHO,3.8,2.6,7,s*9.6,-41,44);
+ }
+ limb([0,56,0],[0,66,0],f?3.9:5.2,SK,SKO,false);
+ const hs=f?.94:1;ell(SK,SKO,8.2*hs,10*hs,8.8*hs,0,71.5,0);
+ {const HR=flat(0x6e4c3d),HO=olm(0x4a3128,.5),cap=(r,tl,sc,pos,rx)=>add(new T.SphereGeometry(r,40,20,0,Math.PI*2,0,tl),HR,HO,pos,sc,[rx,0,0]);
+  if(f){cap(1,1.95,[8.7,10.3,9.3],[0,72.2,-.6],-.5);ell(HR,HO,7.6,7.4,4.2,0,65.5,-5.4)}
+  else cap(1,1.25,[8.7,10.4,9.3],[0,72,-.3],-.35)}
+ ell(SK,SKO,1.4,2.6,1.6,-8.2,71,0);ell(SK,SKO,1.4,2.6,1.6,8.2,71,0);
+ if(f)for(const s of [-1,1]){const y=40.5,x=s*7.4,z=ZS*Math.sqrt(Math.max(rad(y)**2-x*x,0))-1.9;ell(SK,SKO,6,6,5.4,x,y,z,[-.25,0,0])}
+ else{const cl=new T.Mesh(new T.TorusGeometry(9,.12,4,24,Math.PI*.5),new T.MeshBasicMaterial({color:BR}));cl.position.set(0,50.5,ZS*rad(50.5)-.1);cl.rotation.set(0,0,Math.PI*.25);g.add(cl)}
+ add(new T.CylinderGeometry(18,18,3.2,48),ST,STO,[0,-2.4,6]);
+ for(let i=0;i<3;i++){const a=i*2.094+.5;limb([Math.cos(a)*13,-4,6+Math.sin(a)*13],[Math.cos(a)*16,-44,6+Math.sin(a)*16],1.1,ST,STO,false)}
+ const O={},om=(c,o=1)=>{const m=new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthTest:false,depthWrite:false});m.userData.base=c;return m};
+ const org=(id,geo,c,op=1,t=.28)=>{const m=new T.Mesh(geo,om(c,op)),hm=olm(BR,t);hm.transparent=true;hm.depthTest=false;hm.depthWrite=false;if(op<1)hm.opacity=op;
+  const h=new T.Mesh(geo,hm);m.userData.hull=h;geo.computeBoundingSphere();m.userData.c=geo.boundingSphere.center.clone();g.add(h);g.add(m);(O[id]=O[id]||[]).push(m);return m};
+ const lungF=s=>(x,y,z)=>{const top=y>0?1-.45*y*y:1,med=x*s<0?.7:1;return [top*med,1,top*(z<0?1:.9)]};
+ org('lung',blob([-8.4,43,-.8],[6.2,10.5,6],lungF(-1)),0xf3c9b8,.5);
+ org('lung',blob([8.4,43.5,-1.2],[5.6,10,5.8],lungF(1)),0xf3c9b8,.5);
+ const lungs=O.lung;
+ org('si',sweep([[-6,16,3],[5,16.5,3.5],[6,14,4],[-5,13.5,4],[-6,11,3.6],[5,11,4],[5.5,8.5,3.4],[-4,8.2,3.4],[-2,6,2.6]],()=>1.15,{seg:160,rs:12}),0xf6c1bd,.85);
+ org('li',sweep([[-5,6,2],[-7.6,8,2],[-8.2,14,2],[-7.6,20,2.8],[-4,21,5],[1,20,5.6],[5,21,4.6],[8.6,22.5,1.5],[9.2,17,1],[9,10,1.2],[7,6.5,2],[3,5,2.6]],t=>1.75+.25*Math.sin(t*90),{seg:140,rs:14}),0xf1aebb,.85);
+ org('kidR',sweep([[-4.8,19.6,-4.9],[-6.2,17,-4.4],[-5,13.6,-4.7]],()=>2.7,{flat:.75}),0xbda0d6);
+ org('kidL',sweep([[4.9,21.8,-5],[6.3,19.2,-4.5],[5.2,15.8,-4.8]],()=>2.7,{flat:.75}),0xbda0d6);
+ org('aorta',sweep([[1.6,39.5,2.4],[1.2,45.5,1.6],[3,47.6,-1.4],[4,45,-4],[2.4,38,-4.6],[1.6,28,-4.6],[1.4,10,-4.4],[1.2,3,-3.8]],t=>1.3+.4*(1-t),{seg:90}),0xdb6f73);
+ org('aorta',sweep([[1.6,25.2,-3.4],[1.7,25.8,-1.2],[2,26.2,0]],()=>.55),0xdb6f73);
+ org('aorta',sweep([[1.5,23.8,-3.4],[1.5,23.6,-1],[1.2,20,1.4],[.8,15,2]],()=>.55),0xdb6f73);
+ org('ivc',sweep([[-2.6,3,-3.6],[-2.7,15,-4.4],[-2.8,24,-3.6],[-2.8,30,-2.2],[-2.4,33.6,-.2]],()=>1.6,{seg:60}),0x95aad6);
+ for(const [x,z] of [[-7,1.5],[-3.2,3],[1.5,2]])org('hv',sweep([[-2.7,29.5,-2],[(x-2.7)/2,28.4,(z-2)/2],[x,26.5,z]],()=>.6),0x95aad6);
+ org('pv',sweep([[.4,20.6,-1.6],[-1.8,22.4,-.6],[-3.6,24.4,.2],[-6.6,25.4,.6]],()=>.85),0xa9b7e0);
+ org('pv',sweep([[-2.4,23.2,-.2],[-1.2,25.6,1.6],[.2,26.2,3.4]],t=>.7+.5*t),0xa9b7e0);
+ const liverF=(x,y,z)=>{const u=(x+1)/2,th=1.25-.95*u;return [1,th*(y>0?1:.75),.6+.55*(1-u)]};
+ org('liver',blob([-2.6,27,.4],[11,5.4,7.2],liverF,[0,.15,-.16]),0xd47c70);
+ org('gb',sweep([[-4.6,23.4,1.4],[-5.6,22,3.6],[-6.4,20.6,5.6]],t=>.5+1.3*Math.pow(t,.6)),0xbfd27c);
+ org('stom',sweep([[5.2,30.5,-1.6],[7.6,28.4,.6],[7.6,25,2.6],[5,22.2,3.8],[1.6,21.6,4],[-1.4,22.6,3.2]],t=>t<.25?3.6:3.6-2.6*(t-.25)/.75,{seg:70}),0xf0a7a0);
+ org('stom',sweep([[.8,50,-3.2],[2,42,-3.4],[3.4,34,-2.6],[5,31,-1.8]],()=>.7),0xf0a7a0);
+ org('spl',sweep([[8.4,30.4,-4.6],[10.4,27,-3.4],[9.8,23,-2]],()=>2.2,{flat:.5}),0x9f8ac4);
+ org('sv',sweep([[10,23.6,-3.6],[5,22,-2.6],[.4,20.6,-1.8]],()=>.6),0xa9b7e0);
+ org('panc',sweep([[-4.4,19.4,-.4],[-1.5,20,-.4],[2,21.2,-1],[6,22.2,-1.8],[10,23.6,-3]],t=>2.1-1.2*t,{flat:.7}),0xf2d07e);
+ const hF=(x,y,z)=>{const u=(y+1)/2,s=.42+.58*Math.pow(u,.55);return [s,1,s]};
+ org('heart',blob([2.6,35.4,2.8],[5.4,7.2,4.6],hF,[-.35,.3,.85]),0xe2707e);
+ org('heart',sweep([[3.6,39.4,3.6],[4.8,43,2.6],[3.4,45.2,.4]],()=>1),0xe2707e);
+ S3.O=O;S3.lungs=lungs;
+ const dots={};for(const k in SPD){const [y,deg]=SPD[k],a=deg*Math.PI/180,r=rad(y)+.25,p=new T.Vector3(r*Math.sin(a),y,ZS*r*Math.cos(a)),n=new T.Vector3(Math.sin(a),0,Math.cos(a)/ZS).normalize();
+  const d=new T.Mesh(new T.CircleGeometry(1.1,20),new T.MeshBasicMaterial({color:0xffffff,transparent:true}));const ring=new T.Mesh(new T.RingGeometry(1.1,1.7,24),new T.MeshBasicMaterial({color:0xd9825b,transparent:true}));d.renderOrder=ring.renderOrder=90;
+  for(const o of [d,ring]){o.position.copy(p).addScaledVector(n,.15);o.lookAt(p.clone().add(n.clone().multiplyScalar(5)));g.add(o)}dots[k]=[d,ring]}
+ S3.dots=dots;
+ const pr=new T.Group();g.add(pr);S3.probe=pr;
+ return g;
+}
+function setProbe(){
+ const T=THREE,pr=S3.probe,c=mode==='a';while(pr.children.length)pr.remove(pr.children[0]);
+ const a0=PS.phi*Math.PI/180,r=rad(PS.y)+.1,p=new T.Vector3(r*Math.sin(a0),PS.y,ZS*r*Math.cos(a0)),n=new T.Vector3(Math.sin(a0),0,Math.cos(a0)/ZS).normalize(),Y=new T.Vector3(0,1,0);
+ const tu=Y.clone().addScaledVector(n,-Y.dot(n)).normalize(),tl=new T.Vector3().crossVectors(tu,n).normalize();
+ const a=PS.a*Math.PI/180,m=tl.clone().multiplyScalar(Math.cos(a)).addScaledVector(tu,-Math.sin(a));
+ const w8=MT.v?Math.min(1,MT.q*1.5):0,tt=MT.v?(MT.v==='psax'?TPS[lvl]:TILT[MT.v]||[0,0]):[0,0];
+ const b=n.clone().negate().addScaledVector(tu,tt[0]*w8).addScaledVector(tl,tt[1]*w8).normalize();
+ m.addScaledVector(b,-m.dot(b)).normalize();
+ const Yp=b.clone().negate(),Z=new T.Vector3().crossVectors(m,Yp);
+ pr.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(m,Yp,Z));pr.position.copy(p);
+ const mat=c=>new T.MeshBasicMaterial({color:c,transparent:true}),ol=()=>{const o=S3.olm(0x8a6450,.3);o.transparent=true;return o};
+ const part=(geo,col,pos,sc,out=true)=>{const a=new T.Mesh(geo,mat(col));a.position.set(...pos);if(sc)a.scale.set(...sc);a.renderOrder=81;pr.add(a);
+  if(out){const h=new T.Mesh(geo,ol());h.position.copy(a.position);h.scale.copy(a.scale);h.renderOrder=80;pr.add(h)}return a};
+ const SP=new T.SphereGeometry(1,28,18),body=c?0x9fd8c6:0xf5a9b8,sx=c?1.9:1;
+ part(new T.CylinderGeometry(1,1,1,28),0x7a6a64,[0,.55,0],[1.7*sx,1.1,1.25]);
+ part(SP,0x7a6a64,[0,.25,0],[1.7*sx,.45,1.25],false);
+ part(new T.CylinderGeometry(1,1,1,28),body,[0,4,0],[2*sx,6,1.6]);
+ part(SP,body,[0,7,0],[2*sx,1.4,1.6]);
+ part(new T.CylinderGeometry(1,1,1,16),0xc9b2a6,[0,8.8,0],[.55,2.2,.55]);
+ for(const z of [1,-1]){
+  for(const x of [-.7,.7])part(SP,0x4a3b35,[x*sx,5.2,z*1.55],[.28,.36,.12],false);
+  for(const x of [-1.35,1.35])part(SP,0xff8aa0,[x*sx,4.5,z*1.52],[.38,.22,.1],false);
+  const sm=new T.Mesh(new T.TorusGeometry(.45,.09,6,16,Math.PI),mat(0x4a3b35));sm.position.set(0,4.6,z*1.58);sm.rotation.set(0,z>0?0:Math.PI,Math.PI);sm.renderOrder=82;pr.add(sm);
+ }
+ if(c)part(SP,0x3aa7e0,[2*sx+.3,3.4,0],[.5,.5,.5]);
+ else{part(SP,0x3aa7e0,[2.25,3.4,0],[.5,.5,.5]);part(SP,0xe9f7ff,[2.5,3.6,0],[.17,.17,.17],false);const gl=new T.Mesh(SP,new T.MeshBasicMaterial({color:0x9fdcff,transparent:true,opacity:.35,depthWrite:false}));gl.position.set(2.25,3.4,0);gl.scale.setScalar(.95);gl.renderOrder=83;pr.add(gl)}
+ const cb=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(0,9.6,0),new T.Vector3(0,13,0),new T.Vector3(2,16,1),new T.Vector3(5,18,3)]),20,.35,8),mat(0x9a8a82));cb.renderOrder=80;pr.add(cb);
+ const fm=new T.MeshBasicMaterial({color:0xffc400,transparent:true,opacity:.42,side:T.DoubleSide,depthTest:false,depthWrite:false});
+ const d=MT.v?V[MT.v].d:(c?16:15);let fan;
+ if(c){const r0=4,h=30*Math.PI/180;fan=new T.Mesh(new T.RingGeometry(r0,r0+d,40,1,-Math.PI/2-h,2*h),fm);fan.position.y=r0}
+ else{const h=40*Math.PI/180;fan=new T.Mesh(new T.CircleGeometry(d,40,-Math.PI/2-h,2*h),fm)}
+ fan.renderOrder=95;pr.add(fan);{const e=new T.LineSegments(new T.EdgesGeometry(fan.geometry),new T.LineBasicMaterial({color:0xe08a00,depthTest:false,transparent:true}));e.position.copy(fan.position);e.renderOrder=96;pr.add(e)}
+ const used=new Set(Object.keys(V).filter(k=>V[k].g===mode).map(k=>V[k].sp));
+ for(const k in S3.dots)S3.dots[k].forEach(o=>o.visible=used.has(k));
+}
+function upd3d(){
+ if(!S3.ok)return;
+ if(S3.sx!==sex){if(S3.g)S3.scene.remove(S3.g);S3.g=build();S3.scene.add(S3.g);S3.sx=sex}
+ setProbe();
+ const on=MT.v&&MT.q>=.3?V[MT.v].o||[]:[];S3.on=on;
+ for(const id in S3.O)for(const m of S3.O[id]){const h=on.includes(id),c=new THREE.Color(m.material.userData.base);if(h)c.offsetHSL(0,.14,-.07);m.material.color.copy(c);m.userData.hull.material.color.setHex(h?0xd0602a:0xb48a6e);
+  const op=m.material.userData.op??(m.material.userData.op=m.material.opacity),dim=on.length&&!h?(id==='lung'||id==='si'||id==='li'?.12:.3):op;m.material.opacity=Math.min(op,dim);m.userData.hull.material.opacity=Math.min(op,dim)}
+ const labs=$('labs');labs.innerHTML='';S3.L=[];
+ const lab=(t,pos,cls)=>{const d=document.createElement('div');d.className='l3'+(cls?' '+cls:'');d.textContent=t;labs.appendChild(d);S3.L.push([d,pos])};
+ for(const id of on){const m=S3.O[id][0];lab(ONAME[id],m.userData.c.clone())}
+ lab('右',new THREE.Vector3(-rad(46)-12,40,0),'s');lab('左',new THREE.Vector3(rad(46)+12,40,0),'s');
+ const SPN={ps:'傍胸骨左縁',ap:'心尖部',ep:'心窩部',epu:'心窩部（上）',epr:'心窩部（右）',ric:'右肋間',lic:'左肋間'},used=new Set(Object.keys(V).filter(k=>V[k].g===mode).map(k=>V[k].sp)),near=V[MT.near].sp;
+ for(const k of used){if(k===near&&MT.q>0)continue;const [y,deg]=SPD[k],a=deg*Math.PI/180,r=rad(y)+3.2;lab(SPN[k],new THREE.Vector3(r*Math.sin(a),y+2.2,ZS*r*Math.cos(a)+1.4),'sp')}
+
+ rd();
+}
+function sample(){const k=MT.near,s0=MT;MT=Object.assign({},s0,{v:k,q:1,rot:0,dx:0});const h=screen(1);MT=s0;
+ $('mini').innerHTML=`<b class="${mode}">見本の画面</b><svg viewBox="-50 0 510 372">${h}</svg><span>${V[k].n}${k==='psax'?'（'+PSN[lvl]+'）':''}</span>`}
+function clockPanel(){const a=PS.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),h=clk(PS.a);let t='';
+ for(let i=0;i<12;i++){const q=i*Math.PI/6,r1=i%3?33:30;t+=`<line x1="${(50+Math.sin(q)*r1).toFixed(1)}" y1="${(50-Math.cos(q)*r1).toFixed(1)}" x2="${(50+Math.sin(q)*36).toFixed(1)}" y2="${(50-Math.cos(q)*36).toFixed(1)}" stroke="#8a6450" stroke-width="${i%3?1.5:2.5}"/>`}
+ for(const [n,q] of [['12',0],['3',90],['6',180],['9',270]]){const r=q*Math.PI/180;t+=`<text x="${(50+Math.sin(r)*22).toFixed(1)}" y="${(54-Math.cos(r)*22).toFixed(1)}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">${n}</text>`}
+ $('clock').innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>${t}<line x1="50" y1="50" x2="${(50+x*30).toFixed(1)}" y2="${(50+y*30).toFixed(1)}" stroke="#3aa7e0" stroke-width="4.5" stroke-linecap="round"/><circle cx="${(50+x*30).toFixed(1)}" cy="${(50+y*30).toFixed(1)}" r="5" fill="#bfe6fb" stroke="#3aa7e0" stroke-width="2"/><circle cx="50" cy="50" r="3" fill="#8a6450"/></svg><div>マーカー <b>${h}時</b> の方向<br><small>${cdeg(PS.a)}</small><br><small>12時＝頭側　3時＝被験者の左</small></div>`}
+function sortO(){const cp=S3.camera.position,a=[],on=S3.on||[];
+ for(const id in S3.O)for(const m of S3.O[id]){const w=S3.g.localToWorld(m.userData.c.clone());a.push([w.distanceTo(cp)+(id==='lung'?6:0)-(on.includes(id)?200:0),m])}
+ a.sort((x,y)=>y[0]-x[0]).forEach(([d,m],i)=>{m.userData.hull.renderOrder=10+i*2;m.renderOrder=11+i*2})}
+function rd(){
+ if(!S3.ok||!S3.g)return;
+ const d=S3.dist*(S3.fit||1),cp=Math.cos(S3.pitch);
+ S3.camera.position.set(S3.t.x+Math.sin(S3.yaw)*cp*d,S3.t.y+Math.sin(S3.pitch)*d,S3.t.z+Math.cos(S3.yaw)*cp*d);S3.camera.lookAt(S3.t);
+ sortO();S3.r.render(S3.scene,S3.camera);
+ const box=$('b3'),w=box.clientWidth,h=box.clientHeight;
+ for(const [el,pos] of S3.L||[]){const q=pos.clone().project(S3.camera);el.style.left=((q.x+1)/2*w)+'px';el.style.top=((1-q.y)/2*h)+'px';el.style.display=q.z<1?'':'none'}
+}
+
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b){place(b.dataset.v,b.dataset.l===undefined?undefined:+b.dataset.l);upd()}});
+$('sx-f').onclick=()=>{sex='f';upd()};$('sx-m').onclick=()=>{sex='m';upd()};
+$('md-h').onclick=()=>{if(mode!=='h'){place('plax');upd()}};$('md-a').onclick=()=>{if(mode!=='a'){place('aorta');upd()}};
+init3d();upd();
+}
+</script>
+</body>
+</html>
