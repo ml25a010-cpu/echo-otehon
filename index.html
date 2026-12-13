@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-797Sq77KJY3jcspzd6jNlAM9jp6E4OjOyS8NEvmX2NE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qQZQD3i4qeKpQo7E7pjZ/m7tzVi8oiT6fnjLeR8lCwk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>エコーお手本</title>
 <style>
@@ -33,23 +33,14 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);letter-sp
 .l3.sp{font-size:11px;background:light-dark(#ffffffcc,#1b1f25cc);color:light-dark(#4a5563,#c9d1db);border:1px dashed #b8c1cc;padding:0 6px}
 .l3.s{border-color:transparent;background:transparent;color:light-dark(#5b6573,#a3adb9);font-size:15px}
 .nogl{position:absolute;inset:auto 12px 12px;margin:0;font-size:14px}
-.mini{position:absolute;top:10px;left:10px;width:clamp(132px,32%,210px);pointer-events:none;background:#0d0d0d;border:3px solid #2a2e34;color:#e8e8e8;border-radius:14px;padding:6px 8px 7px;box-shadow:var(--sh);text-align:center;line-height:1.3}
-.mini svg{width:100%;height:auto;display:block;margin-top:3px}
-.mini b{display:inline-block;font-size:12px;color:#fff;background:var(--acc);border-radius:999px;padding:0 8px;margin-top:2px}
-.mini b.h{background:#1d6fe0}.mini b.a{background:#3d4652}
-.mini span{display:block;font-size:12px;font-weight:700;margin-top:2px}
-.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 2px 0;padding:0;list-style:none;font-size:13px;color:var(--mut)}
-.legend li{background:var(--soft);border-radius:999px;padding:3px 12px}
-.legend b{color:var(--ink)}
-.led{display:inline-block;width:11px;height:11px;border-radius:50%;background:#fffbe6;box-shadow:0 0 0 2px #3d4652,0 0 7px 3px #ffe9a6;vertical-align:-1px;margin-right:6px;animation:bl 1.2s ease-in-out infinite}
-@keyframes bl{50%{box-shadow:0 0 0 2px #3d4652,0 0 1px 0 #ffe9a6}}
+.dh{position:absolute;left:10px;bottom:10px;margin:0;pointer-events:none;font-size:13px;font-weight:700;color:var(--ink);background:light-dark(#ffffffe6,#171a1fe6);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.nogl:not([hidden])~.dh{display:none}
 .ind{margin:8px 4px 0;font-size:13px;color:var(--mut)}
-@media(prefers-reduced-motion:reduce){.led{animation:none}}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #8b8b8b;background:#fff;vertical-align:-1px;margin-right:4px}
-.tools{display:flex;gap:8px;margin-top:10px}
-.clk{flex:1;display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:6px 12px;font-size:13px;line-height:1.45;color:var(--ink)}
-.clk svg{width:60px;height:60px;flex:none}
-.clk b{color:var(--mk);font-size:17px}
+.tools{display:flex;gap:8px;margin-bottom:10px}
+.clk{flex:1;display:flex;align-items:center;justify-content:center;gap:16px;background:var(--soft);border-radius:14px;padding:8px 14px;font-size:17px;font-weight:700;line-height:1.4;color:var(--ink)}
+.clk svg{width:80px;height:80px;flex:none}
+.clk b{color:var(--mk);font-size:26px}
 .clk small{color:var(--mut);font-size:12px}
 .side{display:grid;gap:clamp(12px,1.8vw,20px)}
 .mon{background:#000;border:8px solid #2a2e34;border-radius:var(--r);padding:10px 10px 8px;color:#e8e8e8;box-shadow:var(--sh)}
@@ -73,11 +64,17 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);letter-sp
 .smap svg{width:100%;height:auto;display:block;max-height:34vh}
 .smap .sl{font-size:10.5px;font-weight:700;fill:light-dark(#1f2933,#eef1f5)}
 #smap-t{font-size:14px;margin:4px 0 0;font-weight:700}
-.views{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
-.vh{font-size:13px;font-weight:700;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1}
-.chips button{min-height:40px;padding:0 14px;font-size:14px!important;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.views{margin-top:12px;padding:10px 12px 12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.vh{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:0 2px 8px}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.chips button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;padding:6px 8px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;line-height:1.3;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+.chips button b{font-size:14.5px;font-weight:700}
+.chips button small{font-size:12px;color:var(--mut)}
+.chips button:hover{border-color:var(--acc)}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips button[aria-pressed=true] small{color:#ffffffd9}
+@media(max-width:900px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:12px}
 .info>div{padding:14px 18px}
@@ -96,19 +93,18 @@ header{padding-block:8px 4px}
 .top{flex-wrap:nowrap;gap:10px}
 h1{font-size:18px;white-space:nowrap}h1 small{display:none}
 .seg{padding:3px;gap:2px}.seg button{min-height:34px;padding:0 11px;font-size:13px}
-.views{flex-wrap:nowrap;margin-top:6px;padding:5px 8px}.vh{display:none}
-.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
-.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;white-space:nowrap;min-height:34px;padding:0 12px}
+.views{margin-top:6px;padding:5px 8px}.vh{display:none}
+.chips{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.chips button{min-height:38px;padding:2px 4px;border-radius:10px;line-height:1.2}
+.chips button b{font-size:12.5px}.chips button small{font-size:10.5px}
 main{margin-top:8px}
 .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .body{padding:6px}
-.b3{height:calc(100vh - 84px);height:calc(100dvh - 84px);min-height:220px}
-.mini{width:clamp(92px,27%,140px);top:6px;left:6px;padding:3px 6px 4px;border-width:2px}
-.mini b,.mini span{font-size:10.5px}
-.tools{margin-top:6px;gap:6px}
-.clk{padding:3px 10px;gap:8px;font-size:12px;line-height:1.35}
-.clk svg{width:42px;height:42px}.clk b{font-size:14px}
+.b3{height:calc(100vh - 96px);height:calc(100dvh - 96px);min-height:220px}
+.tools{margin-bottom:6px;gap:6px}
+.clk{padding:3px 10px;gap:10px;font-size:14px;line-height:1.3}
+.clk svg{width:48px;height:48px}.clk b{font-size:18px}
+.dh{font-size:11.5px;padding:2px 10px;left:6px;bottom:6px}
 .mon{border-width:5px;padding:6px 6px 4px}
 .mon svg{max-height:calc(100vh - 118px);max-height:calc(100dvh - 118px)}
 .mhead{padding-bottom:3px}.mhead b{font-size:15px}
@@ -130,8 +126,8 @@ main{margin-top:8px}
 <main><div class="wrap">
 <div class="stage">
 <section class="card body" aria-label="体とプローブ">
-<div class="b3" id="b3" tabindex="0" role="application" aria-label="座った人の3Dイラスト。ドラッグすると体が回ります。プローブは上の「位置」のボタンで動きます"><div id="labs"></div><div class="mini" id="mini" aria-hidden="true"></div><p class="nogl" id="nogl" hidden>この端末では3D表示ができません。上の「位置」のボタンで断面を見られます。</p></div>
 <div class="tools"><div class="clk" id="clock" aria-live="polite"></div></div>
+<div class="b3" id="b3" tabindex="0" role="application" aria-label="座った人の3Dイラスト。ドラッグすると体が回ります。プローブは上の「位置」のボタンで動きます"><div id="labs"></div><p class="nogl" id="nogl" hidden>この端末では3D表示ができません。上の「位置」のボタンで断面を見られます。</p><p class="dh" aria-hidden="true">ドラッグで体の向きを変えられます</p></div>
 <p class="ind">体の形や内臓の位置・大きさには個人差があります。ここで示す場所は目安です。</p>
 </section>
 <div class="side">
@@ -462,8 +458,11 @@ function status(){
 }
 function info(){const v=V[MT.near];$('i-how').textContent=v.how+(v.how.includes('時の方向')?'':' マーカーは'+clk(v.a)+'時の方向です。');$('i-fem').textContent=sex==='f'&&v.fem?v.fem:'';$('i-see').textContent=v.see;$('i-tip').textContent=v.tip}
 const CH={h:[['plax'],['psax',0],['psax',1],['psax',2],['a4c'],['a2c']],a:[['aorta'],['ivcL'],['pv'],['rk'],['lk'],['panc']]};
-function chips(){$('chips').innerHTML=CH[mode].map(([k,l])=>`<button type="button" data-v="${k}"${l!==undefined?` data-l="${l}"`:''} aria-pressed="${MT.v===k&&MT.q>=.8&&(l===undefined||l===lvl)}">${k==='psax'?'短軸（'+PSN[l]+'）':V[k].n}</button>`).join('')}
-function upd(){MT=match();if(MT.v)cur=MT.v;upd3d();clockPanel();smap();sample();screen();status();info();chips();
+function cn(k,l){if(k==='psax')return['短軸像',PSN[l]];const n=V[k].n,i=n.indexOf('（');
+ return i>0?[n.slice(0,i),n.slice(i+1,-1)]:n.split(' ')}
+function chips(){$('chips').innerHTML=CH[mode].map(([k,l])=>{const[a,b]=cn(k,l);
+ return`<button type="button" data-v="${k}"${l!==undefined?` data-l="${l}"`:''} aria-pressed="${MT.v===k&&MT.q>=.8&&(l===undefined||l===lvl)}"><b>${a}</b><small>${b||''}</small></button>`}).join('')}
+function upd(){MT=match();if(MT.v)cur=MT.v;upd3d();clockPanel();smap();screen();status();info();chips();
  for(const [id,on] of [['sx-f',sex==='f'],['sx-m',sex==='m'],['md-h',mode==='h'],['md-a',mode==='a']])$(id).setAttribute('aria-pressed',String(on));save()}
 let rq=0;const later=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;upd()})};
 
@@ -606,8 +605,8 @@ function setProbe(){
   const sm=new T.Mesh(new T.TorusGeometry(.45,.09,6,16,Math.PI),mat(0x4a3b35));sm.position.set(0,4.6,z*1.58);sm.rotation.set(0,z>0?0:Math.PI,Math.PI);sm.renderOrder=82;pr.add(sm);
  }
  {const lp=c?[2*sx+.3,3.4,0]:[2.25,3.4,0];
-  part(SP,0x3aa7e0,lp,[.55,.55,.55]);
-  const hm=new T.MeshBasicMaterial({color:0xffeeb0,transparent:true,opacity:.4,depthWrite:false});
+  part(SP,0xfff0b3,lp,[.55,.55,.55]);
+  const hm=new T.MeshBasicMaterial({color:0xffe9a0,transparent:true,opacity:.4,depthWrite:false});
   const gl=new T.Mesh(SP,hm);gl.position.set(...lp);gl.renderOrder=83;pr.add(gl);
   const co=new T.Mesh(SP,new T.MeshBasicMaterial({color:0xfffbe6}));co.position.set(lp[0]+.14,lp[1],0);co.scale.setScalar(.42);co.renderOrder=85;pr.add(co);
   S3.led={hm,gl};blinkSet(performance.now())}
@@ -636,8 +635,6 @@ function upd3d(){
 
  rd();
 }
-function sample(){const k=MT.near,s0=MT;MT=Object.assign({},s0,{v:k,q:1,rot:0,dx:0});const h=screen(1);MT=s0;
- $('mini').innerHTML=`<b class="${mode}">見本の画面</b><svg viewBox="-50 0 510 372">${h}</svg><span>${V[k].n}${k==='psax'?'（'+PSN[lvl]+'）':''}</span>`}
 function clockPanel(){const a=PS.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),h=clk(PS.a);let t='';
  for(let i=0;i<12;i++){const q=i*Math.PI/6,r1=i%3?33:30;t+=`<line x1="${(50+Math.sin(q)*r1).toFixed(1)}" y1="${(50-Math.cos(q)*r1).toFixed(1)}" x2="${(50+Math.sin(q)*36).toFixed(1)}" y2="${(50-Math.cos(q)*36).toFixed(1)}" stroke="#8a6450" stroke-width="${i%3?1.5:2.5}"/>`}
  for(const [n,q] of [['12',0],['3',90],['6',180],['9',270]]){const r=q*Math.PI/180;t+=`<text x="${(50+Math.sin(r)*22).toFixed(1)}" y="${(54-Math.cos(r)*22).toFixed(1)}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">${n}</text>`}
