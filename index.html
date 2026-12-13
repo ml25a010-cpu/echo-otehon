@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8Bsu8wfg5qUwkYTeXFlFzi/ede70eigqpdapagPL/RA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pdL9QedwBBLwK+t+RUyEFJ8Jb5LLuIx94d0wFUOykOc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>エコーお手本</title>
 <style>
@@ -456,7 +456,7 @@ function seen(){
   b=(r1,r2,f)=>{const[a,y,bb]=pt(r1),[a2,y2,b2]=pt(r2);return`<path d="M${a},${y} A${r1} ${r1} 0 0 0 ${bb},${y} L${b2},${y2} A${r2} ${r2} 0 0 1 ${a2},${y2} Z" fill="${f}" stroke="${SOL}" stroke-width="1"/>`};
   return b(220,240,'#f6dcc8')+b(240,258,'#e9b8a8')})():'';
  box.innerHTML=`<svg viewBox="${vb.join(' ')}" role="img" aria-label="${sv.e}"><defs><clipPath id="snc"><path d="${fan}"/></clipPath></defs>
- <g transform="rotate(${-sv.r} 200 ${cy})"><g clip-path="url(#snc)"><rect x="-80" y="-80" width="560" height="480" fill="${base}"/><g id="sng" transform="${tfs}">${dr.s}</g>${skin}</g>
+ <g transform="rotate(${-sv.r} 200 ${cy})"><g clip-path="url(#snc)"><rect id="snb" x="-80" y="-80" width="560" height="480" fill="${base}"/><g id="sng" transform="${tfs}">${dr.s}</g>${skin}</g>
  <path d="${fan}" fill="none" stroke="#e08a00" stroke-width="3"/></g><g id="snl"></g></svg>`;
  const g=$('sng'),els=[...g.querySelectorAll('path,ellipse,circle,rect,line,polygon')];
  const SVGP=g.ownerSVGElement,pt=SVGP.createSVGPoint();
@@ -471,6 +471,8 @@ function seen(){
  const pin=(el,x,y)=>{pt.x=x;pt.y=y;try{return el.isPointInFill(pt)}catch(e){return false}};
  const ref={},own=new Map();let prev=[];
  for(const q of anc)for(let i=info.length-1;i>=0;i--){const o=info[i];if(o.a>600&&pin(o.el,q.x,q.y)){if(!own.has(o))own.set(o,q);break}}
+ const ow=new Set(own.values()),fl=anc.find(q=>/肝臓/.test(q.t)&&!ow.has(q));let bs=base;
+ if(fl){bs=fl.c;$('snb').setAttribute('fill',bs)}
  for(const o of info){
   let lab=own.get(o)||null;
   if(!lab&&o.a>600)for(const [w,q] of own)if(Math.abs(w.l-o.l)<.2&&pin(o.el,q.x,q.y)){lab=q;break}
@@ -479,7 +481,7 @@ function seen(){
   else if(o.l<.14&&o.a>120){col=flu;g0=o.l}
   else{let par=null;const b=o.el.getBBox(),cx=b.x+b.width/2,cy2=b.y+b.height/2;
    for(let i=prev.length-1;i>=0;i--)if(pin(prev[i].el,cx,cy2)){par=prev[i];break}
-   if(par){col=par.col;g0=par.g0}else if(o.l>.8){col='#f3ead8';g0=o.l}else{col=base;g0=o.l}}
+   if(par){col=par.col;g0=par.g0}else if(o.l>.8){col='#f3ead8';g0=o.l}else{col=bs;g0=o.l}}
   const d=o.l-g0,cv=hx(col);let fc=col;
   if(d<-.04)fc=mix(cv,[92,58,48],Math.min(.3,-d*.7));else if(d>.04)fc=mix(cv,[255,255,255],Math.min(.55,d*.9));
   o.el.setAttribute('fill',fc);o.el.removeAttribute('stroke');o.col=col;o.g0=g0;prev.push(o)}
