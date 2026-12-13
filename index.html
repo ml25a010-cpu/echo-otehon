@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-OQnnF/30mYgWl6eU5j4mYCK1SnVKHaszIZpHbzB+EQw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gFxFNKDHgyeM9IU3RAGjDfO6KKcR3U6cutKPEUFhTC0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>エコーお手本</title>
 <style>
@@ -145,7 +145,7 @@ main{margin-top:8px}
 <section class="mon" aria-label="エコー画面">
 <div class="mhead"><div><b id="vt"></b><i id="vt2"></i></div><span id="vs"></span></div>
 <svg id="scr" viewBox="-50 0 510 372" role="img" aria-label="エコー画面"></svg>
-<p class="st" id="st" aria-live="polite"></p><p class="hint" id="hint"></p>
+
 <div class="lv" id="lv" hidden>ビームの向き
 <button type="button" data-l="0">大動脈弁</button><button type="button" data-l="1">僧帽弁</button><button type="button" data-l="2">乳頭筋</button>
 </div>
@@ -502,16 +502,8 @@ const PSE=['aortic valve level','mitral valve level','papillary muscle level'];
 const clk=a=>{let h=Math.round(3+a/30);h=((h%12)+12)%12;return h||12};
 const cdeg=a=>{const d=Math.round(wrapA(a+90));return d===0?'12時と同じ向き':(d>0?'12時から時計回りに':'12時から反時計回りに')+Math.abs(d)+'°'};
 const PSN=['大動脈弁レベル','僧帽弁レベル','乳頭筋レベル'];
-function status(){
- const st=$('st'),hi=$('hint'),n=V[MT.near].n,parts=[];
- if(MT.near==='psax'){if(Math.abs(MT.dy)>3.6)parts.push(MT.dy>0?'少し足側へ':'少し頭側へ')}
- else if(Math.abs(MT.dy)>1.2)parts.push(MT.dy>0?'少し足側へ':'少し頭側へ');
- if(Math.abs(MT.arc)>1.2)parts.push(MT.arc>0?'被験者の右へ':'被験者の左へ');
- if(MT.q>=.8){st.className='st g';st.textContent=n+'がきれいに出ています';hi.textContent=[parts.length?'もっと良くするなら：'+parts.join('、'):''].filter(Boolean).join('　')}
- else if(MT.q>=.3){st.className='st m';st.textContent=n+'が出かかっています';hi.textContent='あと少し：'+parts.join('、')}
- else if(MT.q>0){st.className='st n';st.textContent='よく見えません';hi.textContent='近いのは'+n+'。'+parts.join('、')}
- else{st.className='st n';st.textContent='肺や骨の影で見えません';hi.textContent=''}
-}
+function status(){}
+
 function info(){const v=V[MT.near];$('i-how').textContent=v.how+(v.how.includes('時の方向')?'':' マーカーは'+clk(v.a)+'時の方向です。');$('i-fem').textContent=sex==='f'&&v.fem?v.fem:'';$('i-see').textContent=v.see;$('i-tip').textContent=v.tip}
 const CH={h:[['plax'],['psax',0],['psax',1],['psax',2],['a4c'],['a2c']],a:[['aorta'],['ivcL'],['pv'],['rk'],['lk'],['panc']]};
 function cn(k,l){if(k==='psax')return['短軸像',PSN[l]];const n=V[k].n,i=n.indexOf('（');
