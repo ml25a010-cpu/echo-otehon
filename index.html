@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>エコーお手本サイト</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GJcv38K1OVMUmTk6DGtKW9QGc81gSspYyl4srtuzxYA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<title>エコーお手本</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#faf6f1,#1b1816);--panel:light-dark(#ffffff,#25211e);--soft:light-dark(#f6ede5,#2f2925);--ink:light-dark(#2f2723,#f2ece7);--mut:light-dark(#76685f,#b5a89f);--line:light-dark(#eadfd4,#433830);--acc:#d9825b;--acc2:light-dark(#b9603a,#f0a27f);--mk:#3aa7e0;--r:18px;--sh:0 1px 2px light-dark(#5a3f3312,#0006),0 6px 18px light-dark(#5a3f3310,#0004)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -95,7 +94,7 @@ footer p{margin:6px 0 0;max-width:70em}
 </head>
 <body>
 <header><div class="wrap top">
-<h1>エコーお手本サイト<small>プローブを動かして、見本と同じ画面が出る場所をさがします</small></h1>
+<h1>エコーお手本<small>プローブを動かして、見本と同じ画面が出る場所をさがします</small></h1>
 <div class="sw">
 <div class="seg" role="group" aria-label="体"><button id="sx-f" type="button" aria-pressed="true">女性</button><button id="sx-m" type="button" aria-pressed="false">男性</button></div>
 <div class="seg" role="group" aria-label="プローブ"><button id="md-h" type="button" aria-pressed="true">心臓</button><button id="md-a" type="button" aria-pressed="false">おなか</button></div>
@@ -145,7 +144,7 @@ footer p{margin:6px 0 0;max-width:70em}
 <p>プローブの青い印がマーカーです。画面の「●」の側がマーカー側です。施設や装置の設定で左右が逆のこともあります。黄色い扇形はプローブの面の真ん中から出る超音波の範囲です。</p>
 <p>座ったままでも当てられますが、心尖部は左を下にして横になる（左側臥位）と出やすく、おなかはあお向けのほうが安定します。</p>
 </details></div></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="three.min.js"></script>
 <script>
 {
 const F='#000',W='#dedede',T='#6c6c6c',M='#575757',L='#7d7d7d',B='#f2f2f2',P2='#9c9c9c';
