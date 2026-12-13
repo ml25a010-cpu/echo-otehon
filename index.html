@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qQZQD3i4qeKpQo7E7pjZ/m7tzVi8oiT6fnjLeR8lCwk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V5ti9+6+K6XIvAhHLg5AqVTL2LOIt/CreUhCvlP0YWg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>エコーお手本</title>
 <style>
@@ -80,6 +80,17 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .info>div{padding:14px 18px}
 .info h3{margin:0 0 4px;font-size:15px;color:var(--acc2)}
 .info p{margin:0}
+.pb{margin-top:12px;padding:14px 18px 16px}
+.pb h2{margin:0;font-size:17px}
+.pbn{margin:2px 0 10px;font-size:13px;color:var(--mut)}
+.tw{overflow-x:auto}
+.pb table{width:100%;min-width:320px;border-collapse:collapse;font-size:14px;line-height:1.45}
+.pb th,.pb td{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.pb thead th{border-top:0;font-size:14.5px;color:var(--acc2)}
+.pb thead small{display:block;font-size:11.5px;font-weight:400;color:var(--mut)}
+.pb tbody th{width:24%;font-size:13px;color:var(--mut);white-space:nowrap}
+.pb td[colspan]{text-align:center}
+@media(max-width:480px){.pb{padding:12px 12px 14px}.pb th,.pb td{padding:7px 6px}.pb table{font-size:13px}.pb tbody th{white-space:normal}}
 .fem{margin-top:6px!important;color:var(--acc2);font-weight:700}
 .fem:empty{display:none}
 footer{padding-block:18px 28px;font-size:13px;color:var(--mut)}
@@ -128,7 +139,7 @@ main{margin-top:8px}
 <section class="card body" aria-label="体とプローブ">
 <div class="tools"><div class="clk" id="clock" aria-live="polite"></div></div>
 <div class="b3" id="b3" tabindex="0" role="application" aria-label="座った人の3Dイラスト。ドラッグすると体が回ります。プローブは上の「位置」のボタンで動きます"><div id="labs"></div><p class="nogl" id="nogl" hidden>この端末では3D表示ができません。上の「位置」のボタンで断面を見られます。</p><p class="dh" aria-hidden="true">ドラッグで体の向きを変えられます</p></div>
-<p class="ind">体の形や内臓の位置・大きさには個人差があります。ここで示す場所は目安です。</p>
+<p class="ind">体の形や内臓の位置・大きさには個人差があります。<br>ここで示す場所は目安です。</p>
 </section>
 <div class="side">
 <section class="mon" aria-label="エコー画面">
@@ -151,10 +162,27 @@ main{margin-top:8px}
 <div class="card"><h3>見えるもの</h3><p id="i-see"></p></div>
 <div class="card"><h3>うまく出ている目安</h3><p id="i-tip"></p></div>
 </div>
+<section class="card pb" aria-labelledby="pb-h">
+<h2 id="pb-h">プローブのちがい</h2>
+<p class="pbn">数値は一般的な目安です。装置やメーカーで変わります。</p>
+<div class="tw"><table>
+<thead><tr><th scope="col"></th><th scope="col">心臓用<small>セクタ（フェーズドアレイ）</small></th><th scope="col">おなか用<small>コンベックス</small></th></tr></thead>
+<tbody>
+<tr><th scope="row">当てる面</th><td>小さく平ら</td><td>弓なりにカーブ</td></tr>
+<tr><th scope="row">面の大きさ</th><td>約2 cm<br>肋骨のすき間に入る</td><td>約5〜6 cm</td></tr>
+<tr><th scope="row">画面の形</th><td>扇形<br>上が1点にしぼられる</td><td>扇形<br>上も弧で広い</td></tr>
+<tr><th scope="row">周波数</th><td>約1〜5 MHz</td><td>約2〜6 MHz</td></tr>
+<tr><th scope="row">よく使う深さ</th><td>約14〜18 cm</td><td>約15〜20 cm</td></tr>
+<tr><th scope="row">浅いところ</th><td>せまく見える</td><td>広く見える</td></tr>
+<tr><th scope="row">得意なこと</th><td>肋骨のすき間から心臓を見る<br>速い動きを追う</td><td>肝臓や腎臓など<br>広い範囲を見わたす</td></tr>
+<tr><th scope="row">ビームの出し方</th><td>電気的にビームの向きを振る</td><td>カーブに並んだ素子から順に出す</td></tr>
+<tr><th scope="row">マーカー</th><td colspan="2">側面のライトやくぼみ。画面の「●」の側に映ります</td></tr>
+</tbody></table></div>
+</section>
 </div></main>
 <footer><div class="wrap"><details><summary>この画面について</summary>
 <p>体の形、内臓の位置や大きさには個人差があります。体格、年齢、呼吸でも変わります。実際は画面を見ながらプローブを少しずつ動かして合わせます。</p>
-<p>画面はわかりやすくした模式図です。実際の画像はざらざらしていて、境界はもっとぼやけます。</p>
+<p>画面は実際の画像に近づけた模式図です。実際は装置の設定や体格で見え方が変わります。</p>
 <p>断面は資料の12枚（心臓6枚、おなか6枚）に合わせています。おなかの縦の断面は、資料の絵と同じく頭側が画面右になるようにしています。</p>
 <p>プローブの光っているライトがマーカーです。画面の「●」の側がマーカー側です。施設や装置の設定で左右が逆のこともあります。黄色い扇形はプローブの面の真ん中から出る超音波の範囲です。</p>
 <p>座ったままでも当てられますが、心尖部は左を下にして横になる（左側臥位）と出やすく、おなかはあお向けのほうが安定します。</p>
@@ -168,6 +196,16 @@ const C=(cx,cy,r,f,st,sw)=>E(cx,cy,r,r,f,0,st,sw);
 const P=(d,f,st='',sw=0)=>`<path d="${d}" fill="${f||'none'}"${st?` stroke="${st}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"`:''}/>`;
 const VS=(d,w)=>P(d,0,W,w+5)+P(d,0,F,w);
 const SH=d=>`<path d="${d}" fill="rgba(0,0,0,.82)"/>`;
+const pc=(r,a)=>{a*=Math.PI/180;return[(200+r*Math.sin(a)).toFixed(1),(-196+r*Math.cos(a)).toFixed(1)]};
+const RIB=(a1,a2,r=248)=>{const[p,q,u,w]=[pc(r,a1),pc(r,a2),pc(620,a2),pc(620,a1)];
+ return`<path d="M${p} L${q} L${u} L${w} Z" fill="rgba(0,0,0,.78)"/>`+P(`M${pc(r-2,a1)} A${r-2} ${r-2} 0 0 0 ${pc(r-2,a2)}`,0,'#ececec',5)};
+const DOT=a=>a.map(([x,y,q])=>E(x,y,q*1.3,q,'#151515',0,'#b8b8b8',1.2)).join('');
+const KID=(cx,cy,rx,ry,ro)=>{let s=E(cx,cy,rx+7,ry+6,'#a2a2a2',ro)+E(cx,cy,rx,ry,'#5a5a5a',ro);
+ const c=Math.cos(ro*Math.PI/180),n=Math.sin(ro*Math.PI/180);
+ for(let i=0;i<10;i++){const t=i/10*2*Math.PI,x=.7*rx*Math.cos(t),y=.7*ry*Math.sin(t);
+  s+=E((cx+x*c-y*n).toFixed(1),(cy+x*n+y*c).toFixed(1),(rx*.085).toFixed(1),(ry*.15).toFixed(1),'#383838',ro+t*57.3)}
+ const m=(dx,dy,a,b)=>E((cx+dx*c-dy*n).toFixed(1),(cy+dx*n+dy*c).toFixed(1),a,b,'#cfcfcf',ro);
+ return s+m(-rx*.18,0,rx*.36,ry*.24)+m(rx*.2,ry*.04,rx*.3,ry*.2)+m(0,-ry*.08,rx*.22,ry*.2)};
 
 let lvl=1;
 const V={
@@ -197,17 +235,17 @@ P('M70,152 Q88,70 200,62 Q292,62 320,120 L294,138 Q270,97 200,97 Q126,99 108,162
 P('M294,138 L320,120 Q352,152 362,218 L332,224 Q324,172 294,138 Z',F)+
 P('M300,124 L312,134 M318,120 L310,134',0,W,3)+
 C(200,166,40,F,W,3)+P('M200,166 L234,146 M200,166 L166,146 M200,166 L200,206',0,W,3)+
-E(205,260,70,38,F)+E(104,226,48,45,F)+
+E(205,260,70,38,F)+E(104,226,48,45,F)+P('M126,308 Q205,326 284,306',0,'#e2e2e2',4)+
 P('M76,182 L98,166 M120,170 L104,160',0,W,3),
 L:[['右室|Right ventricle',200,80],['肺動脈弁|Pulmonary valve',308,130,372,108],['大動脈弁|Aortic valve',200,166,200,232],['左房|Left atrium',205,272],['右房|Right atrium',104,232],['三尖弁|Tricuspid valve',96,168,52,150]]}
 :lvl===1?{bg:T,s:
 P('M60,252 Q40,120 165,72 Q235,55 288,82 L272,98 Q226,88 182,100 Q96,135 102,258 Z',F)+
-C(215,195,94,M)+C(215,195,72,F)+
+C(215,195,94,M)+C(215,195,72,F)+P('M128,304 Q215,322 304,300',0,'#e2e2e2',4)+
 P('M158,182 Q215,150 272,182',0,W,4)+P('M158,206 Q215,236 272,206',0,W,4),
 L:[['右室|Right ventricle',95,150],['左室|Left ventricle',215,195,330,120],['僧帽弁|Mitral valve',215,222,215,282]]}
 :{bg:T,s:
 P('M60,252 Q40,120 165,72 Q235,55 288,82 L272,98 Q226,88 182,100 Q96,135 102,258 Z',F)+
-C(215,198,96,M)+C(215,198,68,F)+
+C(215,198,96,M)+C(215,198,68,F)+P('M128,306 Q215,324 304,302',0,'#e2e2e2',4)+
 E(262,238,17,13,M,-35)+E(166,240,17,13,M,35),
 L:[['右室|Right ventricle',95,150],['左室|Left ventricle',215,186],['前乳頭筋|Anterior papillary muscle',262,238,330,292],['後乳頭筋|Posterior papillary muscle',166,240,110,300]]},
 },
@@ -221,7 +259,7 @@ P('M212,55 Q296,76 300,228 L214,232 Q214,140 212,55 Z',F)+
 P('M192,62 Q120,110 105,214 L190,212 Q190,140 192,62 Z',F)+
 P('M132,190 L186,170',0,'#8a8a8a',5)+
 P('M216,232 L246,206 M298,228 L268,210',0,W,4)+P('M190,212 L168,192 M108,214 L134,198',0,W,4)+
-E(258,284,48,40,F)+E(145,280,45,42,F)+
+E(258,284,48,40,F)+E(145,280,45,42,F)+P('M84,334 Q200,356 318,334',0,'#e2e2e2',4)+
 P('M232,320 L224,344 M288,318 L298,342',0,F,9),
 L:[['心尖部',203,50,140,34],['左室|Left ventricle',258,150],['右室|Right ventricle',150,150],['左房|Left atrium',258,288],['右房|Right atrium',145,284],['僧帽弁|Mitral valve',258,210,330,196],['三尖弁|Tricuspid valve',150,200,74,214]]})},
 a2c:{tf:[1,0],o:['heart'],g:'h',n:'心尖部 二腔像',p:'s',sp:'ap',a:-60,d:16,lt:'',rt:'',
@@ -232,22 +270,24 @@ tip:'右の部屋が消えて、左室と左房だけが縦に並べばOK。左�
 draw:()=>({bg:M,s:
 P('M200,55 Q286,92 278,232 L122,232 Q114,92 200,55 Z',F)+
 P('M124,232 L162,212 M276,232 L238,212',0,W,4)+
-E(200,290,66,44,F),
+E(200,290,66,44,F)+P('M118,338 Q200,352 284,336',0,'#e2e2e2',4),
 L:[['心尖部',203,52,140,34],['左室|Left ventricle',200,150],['僧帽弁|Mitral valve',250,220,330,206],['左房|Left atrium',200,292]]})},
 aorta:{tf:[1,0],o:['aorta','liver','heart'],g:'a',n:'心窩部 縦（大動脈）',p:'c',sp:'ep',a:-90,d:16,lt:'足側',rt:'頭側',
 how:'みぞおちの正中に縦に当てます。',
 see:'手前に肝臓、右上に心臓。奥を大動脈が横に走り、腹腔動脈と上腸間膜動脈が前に向かって出ます。',
 tip:'腹腔動脈が先に出て、そのすぐ足側から上腸間膜動脈が出て大動脈と並んで走ればOK。拍動しているのが大動脈です。',
-draw:()=>({bg:'#5e5e5e',s:
-P('M60,30 L300,30 Q262,110 190,152 Q120,184 20,200 Z',L)+
-E(330,122,50,58,'#333',0,W,3)+
+draw:()=>({bg:'#555',s:
+P('M-60,20 L292,20 Q304,62 284,102 Q250,150 190,170 Q110,192 -60,204 Z','#7a7a7a')+
+DOT([[40,80,6],[110,120,5],[190,60,7],[230,120,4],[20,150,5]])+
+P('M292,20 Q304,62 284,102 Q250,150 190,170',0,'#d2d2d2',3)+
+E(352,104,60,58,'#1e1e1e',0,'#dcdcdc',3)+
 P('M-60,232 Q200,226 460,214 L460,248 Q200,262 -60,268 Z',F)+
 P('M-60,232 Q200,226 460,214',0,W,3)+P('M-60,268 Q200,262 460,248',0,W,3)+
 VS('M272,226 Q268,198 290,184 M290,184 L316,178 M290,184 L284,166',8)+
 VS('M236,228 Q230,206 200,202 Q120,200 40,208',7)+
 P('M-60,304 Q10,312 56,306 M76,306 Q136,316 188,309 M208,311 Q268,321 328,316 M348,317 Q400,325 460,321',0,B,7)+
 SH('M-60,316 L460,322 L460,400 L-60,400 Z'),
-L:[['肝臓|Liver',130,90],['心臓|Cardio',330,122],['腹腔動脈|Celiac artery',300,181,370,150],['上腸間膜動脈|Superior mesenteric artery',120,204,120,165],['大動脈|Aorta',90,250]]})},
+L:[['肝臓|Liver',130,96],['心臓|Cardio',352,104],['腹腔動脈|Celiac artery',300,181,370,150],['上腸間膜動脈|Superior mesenteric artery',120,204,120,165],['大動脈|Aorta',90,250]]})},
 ivcL:{tf:[1,0],o:['ivc','liver','hv'],g:'a',n:'心窩部 縦（下大静脈）',p:'c',sp:'epr',a:-90,d:16,lt:'足側',rt:'頭側',
 how:'みぞおちの正中より少し右に縦に当てます。',
 see:'肝臓の奥を下大静脈が横に走り、そこへ肝静脈が合流します。',
@@ -256,7 +296,7 @@ draw:()=>({bg:L,s:
 P('M-60,180 Q200,174 400,170 Q440,170 460,172 L460,206 Q200,208 -60,216 Z',F)+
 P('M-60,180 Q200,174 460,172',0,W,3)+P('M-60,216 Q200,208 460,206',0,W,3)+
 P('M70,64 Q180,122 270,172',0,F,12)+P('M232,118 Q256,150 276,172',0,F,7)+
-P('M312,208 Q326,282 372,282 Q416,278 420,208 Z',F),
+P('M312,208 Q326,282 372,282 Q416,278 420,208 Z',F)+DOT([[50,130,5],[300,110,6],[140,250,5],[230,270,6],[60,280,4]]),
 L:[['肝臓|Liver',110,100],['肝静脈|Hepatic vein',180,120,300,84],['下大静脈|Inferior vena cava',100,196,100,250]]})},
 pv:{tf:[1,0],o:['pv','liver','ivc'],g:'a',n:'心窩部 横（門脈臍部）',p:'c',sp:'epu',a:0,d:16,lt:'被験者の右',rt:'被験者の左',
 how:'みぞおちのやや上に横に当て、少し頭側にあおります。',
@@ -267,40 +307,45 @@ P('M10,292 Q150,232 320,190 L332,212 Q160,252 30,314 Z',F,W,2)+
 P('M40,252 Q170,204 312,188',0,F,8)+
 E(346,192,30,24,F,0,W,2)+
 P('M268,140 Q310,126 352,140',0,W,3)+
-E(250,268,26,20,F,0,W,2)+
+E(250,268,26,20,F,0,W,2)+DOT([[80,120,5],[200,100,4],[150,300,5],[360,270,6],[300,60,4]])+
 SH('M-60,330 Q200,300 460,330 L460,400 L-60,400 Z'),
 L:[['肝臓|Liver',150,90],['門脈|Portal vein',90,268,40,330],['臍部|Umbilical portion',346,192,380,130],['下大静脈|Inferior vena cava',250,268,250,320]]})},
 rk:{tf:[1,0],o:['liver','gb','kidR'],g:'a',n:'右肋間（胆のう・右腎）',p:'c',sp:'ric',a:-90,d:16,lt:'足側',rt:'頭側',
 how:'右のわき腹の肋骨の間に当てます。肋骨に沿って少し斜めにします。',
 see:'手前に肝臓、その下に胆のう（丸く黒い袋）、奥に右腎の長軸。',
 tip:'肝臓の縁に胆のう、その奥に右腎が並べばOK。息を吸って止めると肝臓が下がって見やすくなります。',
-draw:()=>({bg:'#555',s:
-P('M-60,20 L460,20 L460,178 Q300,190 200,206 Q100,222 -60,242 Z',L)+
-P('M-60,242 Q100,222 200,206 Q300,190 460,178',0,W,3)+
-E(340,202,28,26,F,0,W,2)+
-P('M330,228 L360,300 L300,300 Z','rgba(255,255,255,.12)')+
-E(200,268,96,42,'#585858',5,W,3)+E(200,269,56,14,'#cfcfcf',5),
+draw:()=>({bg:'#4a4a4a',s:
+P('M-60,20 L460,20 L460,172 Q380,182 300,196 Q200,214 100,226 Q20,236 -60,244 Z','#7a7a7a')+
+DOT([[60,100,6],[150,70,5],[230,130,5],[90,180,4],[300,90,5]])+
+P('M-60,244 Q20,236 100,226 Q200,214 300,196 Q380,182 460,172',0,'#d4d4d4',3)+
+P('M314,214 L366,214 L400,340 L290,340 Z','rgba(255,255,255,.11)')+
+E(340,200,34,22,F,-8,'#d6d6d6',2.5)+
+KID(200,272,98,42,5)+RIB(-26,-19),
 L:[['肝臓|Liver',120,92],['胆のう|Gallbladder',340,202,400,148],['右腎|Right kidney',200,268,200,332]]})},
 lk:{tf:[1,0],o:['kidL','spl'],g:'a',n:'左肋間（脾臓・左腎）',p:'c',sp:'lic',a:-90,d:16,lt:'足側',rt:'頭側',
 how:'左のわき腹の、右より背中寄りで少し上に当てます。',
 see:'右上に三日月形の脾臓、その足側に左腎の長軸。',
 tip:'右側より背中側を狙うのがコツです。肋骨の影はプローブを肋骨に沿わせてよけます。',
-draw:()=>({bg:'#555',s:
-E(170,242,120,56,'#585858',-14,W,3)+E(170,244,66,18,'#cfcfcf',-14)+
+draw:()=>({bg:'#4a4a4a',s:
+KID(170,244,116,52,-14)+RIB(19,26)+
 P('M250,118 Q302,88 342,130 Q372,192 332,262 Q302,292 282,262 Q312,202 272,160 Q242,142 250,118 Z','#8a8a8a',W,2),
 L:[['左腎|Left kidney',150,246,80,310],['脾臓|Spleen',322,172,400,110]]})},
 panc:{tf:[1,0],o:['panc','sv','aorta','ivc'],g:'a',n:'心窩部 横（膵臓）',p:'c',sp:'ep',a:0,d:16,lt:'被験者の右',rt:'被験者の左',
 how:'みぞおちに横に当てます。',
 see:'肝臓の奥に膵臓、その背中側に脾静脈。さらに奥に上腸間膜動脈、大動脈、下大静脈、いちばん奥に背骨。',
 tip:'脾静脈が膵臓を探す目印です。胃のガスで隠れるときは、息を吸っておなかをふくらませると見やすくなります。',
-draw:()=>({bg:'#5e5e5e',s:
-P('M90,30 L440,30 L440,58 Q330,66 300,90 Q340,104 372,110 L366,130 Q290,130 250,104 Q196,96 166,126 Q128,170 84,212 Z',L)+
-P('M230,152 Q300,132 360,140 Q394,150 376,168 Q320,176 260,180 Q232,178 230,152 Z',P2)+
-P('M240,178 Q310,178 374,168',0,F,7)+
-C(268,202,8,F,'#d8d8d8',4)+C(285,242,20,F,W,3)+E(180,226,24,15,F)+
-P('M120,302 Q200,302 250,272 Q285,256 320,272 Q370,302 440,302',0,B,7)+C(285,292,7,F,W,2)+
-SH('M110,308 Q200,308 250,280 Q285,264 320,280 Q370,308 450,308 L460,400 L100,400 Z'),
-L:[['肝臓|Liver',160,60],['膵臓|Pancreas',300,154,350,96],['脾静脈|Splenic vein',350,172,410,212],['上腸間膜動脈|Superior mesenteric artery',268,202,150,170],['大動脈|Aorta',285,242,360,262],['下大静脈|Inferior vena cava',180,226,100,268],['椎体|Back bone',285,268,285,338]]})}
+draw:()=>({bg:'#4e4e4e',s:
+P('M-60,20 L460,20 L460,38 Q380,44 330,66 Q290,90 246,100 Q186,110 156,142 Q118,190 66,222 Q16,242 -60,250 Z','#7a7a7a')+
+DOT([[40,120,6],[110,80,5],[200,60,6],[20,190,5],[280,52,4]])+
+P('M460,38 Q380,44 330,66 Q290,90 246,100 Q186,110 156,142 Q118,190 66,222',0,'#bdbdbd',2.5)+
+E(376,100,64,24,'#2e2e2e',-10,'#9a9a9a',5)+E(376,100,50,12,'#4a4a4a',-10,'#e0e0e0',2)+
+P('M152,178 Q158,152 200,150 Q240,148 282,140 Q330,130 372,136 Q402,142 398,158 Q386,174 340,174 Q300,176 268,182 Q240,192 214,198 Q176,208 158,198 Q146,190 152,178 Z','#8f8f8f')+
+P('M232,192 Q300,184 382,172',0,F,7)+
+C(262,212,6,F,'#dcdcdc',5)+P('M278,232 Q246,226 206,234',0,F,4)+
+C(278,252,19,F,W,2.5)+E(186,234,27,15,F)+
+P('M196,306 Q236,272 278,270 Q320,272 360,306',0,B,7)+
+SH('M196,312 Q236,280 278,278 Q320,280 360,312 L420,400 L136,400 Z'),
+L:[['肝臓|Liver',120,100],['胃|Stomach',332,104,380,44],['膵臓|Pancreas',310,156,300,112],['脾静脈|Splenic vein',350,176,400,222],['上腸間膜動脈|Superior mesenteric artery',262,212,140,170],['大動脈|Aorta',278,252,360,262],['下大静脈|Inferior vena cava',186,234,100,272],['椎体|Back bone',278,272,278,336]]})}
 };
 const FS='M200,8 L-18.5,268.4 A340 340 0 0 0 418.5,268.4 Z';
 const FC='M103.6,1.7 L-45.5,307.3 A560 560 0 0 0 445.5,307.3 L296.4,1.7 A220 220 0 0 1 103.6,1.7 Z';
@@ -396,6 +441,13 @@ function lungDraw(c){
 
 const EN={'心尖部':'Apex','心室中隔|Septal wall':'Interventricular septum','左室後壁|LV posterior wall':'Left ventricular posterior wall','心臓|Cardio':'Heart','腹腔動脈|Celiac artery':'Celiac trunk','椎体|Back bone':'Vertebral body','臍部|Umbilical portion':'Umbilical portion of the portal vein','門脈|Portal vein':'Portal vein','前乳頭筋|Anterior papillary muscle':'Anterior papillary muscle','後乳頭筋|Posterior papillary muscle':'Posterior papillary muscle'};
 const enName=t=>EN[t]||t.split('|')[1]||t;
+function nf(c){const o=c?[200,-196]:[200,8],h=(c?32:44)*Math.PI/180,sn=Math.sin(h),cs=Math.cos(h),
+ pt=r=>[(o[0]-r*sn).toFixed(1),(o[1]+r*cs).toFixed(1),(o[0]+r*sn).toFixed(1)],
+ arc=(r,col,w)=>{const[a,y,b]=pt(r);return P(`M${a},${y} A${r} ${r} 0 0 0 ${b},${y}`,0,col,w)},
+ band=(r1,r2,f)=>{const[a,y,b]=pt(r1),[a2,y2,b2]=pt(r2);return`<path d="M${a},${y} A${r1} ${r1} 0 0 0 ${b},${y} L${b2},${y2} A${r2} ${r2} 0 0 1 ${a2},${y2} Z" fill="${f}"/>`};
+ const L=c?[[220,240,'#383838'],[240,258,'#545454']]:[[.5,8,'#8e8e8e'],[8,17,'#3a3a3a'],[17,32,'#555'],[32,40,'#454545']],
+  A=c?[[221,'#dadada',3],[228,'#7e7e7e',1.2],[234,'#6e6e6e',1.2],[240,'#c6c6c6',2.5],[246,'#767676',1.2],[252,'#767676',1.2],[258,'#d2d2d2',2.5]]:[[9,'#bdbdbd',2],[17,'#c4c4c4',2.5],[23,'#787878',1.2],[28,'#787878',1.2],[33,'#cfcfcf',2.5]];
+ return L.map(q=>band(...q)).join('')+A.map(q=>arc(...q)).join('')}
 function screen(sm){
  const c=mode==='a',fan=c?FC:FS,top=c?24:8,ok=!!MT.v&&MT.q>=.05,v=ok?V[MT.v]:null;
  const dr=ok?v.draw():lungDraw(c),[k,dy]=ok?v.tf:[1,0];
@@ -427,9 +479,12 @@ function screen(sm){
  let tk='';for(let n=1;n<=dep;n++){const y=top+340*n/dep;tk+=`<line x1="${n%5?448:442}" y1="${y}" x2="454" y2="${y}" stroke="#888" stroke-width="1.5"/>`;if(n%5===0)tk+=`<text x="440" y="${y+4}" font-size="12" fill="#999" text-anchor="end">${n}</text>`}
  const sides=()=>ok?[v.lt,v.rt+' ●']:['',''];
  const mk=x=>{const [lt,rt]=sides();return `<defs><clipPath id="cp${x}"><path d="${fan}"/></clipPath>
- <filter id="sp${x}" filterUnits="userSpaceOnUse" x="-50" y="0" width="510" height="372"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComposite in="SourceGraphic" in2="g" operator="arithmetic" k1="1.5" k2=".28" k3="0" k4="0"/></filter>
+ <filter id="sp${x}" filterUnits="userSpaceOnUse" x="-50" y="0" width="510" height="372" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="1.4" result="b"/>
+ <feTurbulence type="fractalNoise" baseFrequency=".3 1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" values="2.8 0 0 0 -.9 2.8 0 0 0 -.9 2.8 0 0 0 -.9 0 0 0 0 1" result="g"/>
+ <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="2" seed="3" result="w"/><feColorMatrix in="w" values="1.1 0 0 0 .3 1.1 0 0 0 .3 1.1 0 0 0 .3 0 0 0 0 1" result="lf"/>
+ <feComposite in="g" in2="lf" operator="arithmetic" k1="1" result="gl"/><feComposite in="b" in2="gl" operator="arithmetic" k1="1.9" k2=".12"/></filter>
  <linearGradient id="tg${x}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
- <g clip-path="url(#cp${x})"><g filter="url(#sp${x})"><rect x="-60" y="-80" width="540" height="480" fill="${dr.bg}"/><g transform="${er}"><g transform="${tfs}">${dr.s}</g></g><rect x="-60" y="-80" width="540" height="480" fill="${dr.bg}" opacity="${fade.toFixed(2)}"/></g><path d="${fan}" fill="url(#tg${x})"/></g>
+ <g clip-path="url(#cp${x})"><g filter="url(#sp${x})"><rect x="-60" y="-80" width="540" height="480" fill="${dr.bg}"/><g transform="${er}"><g transform="${tfs}">${dr.s}</g></g><rect x="-60" y="-80" width="540" height="480" fill="${dr.bg}" opacity="${fade.toFixed(2)}"/>${nf(c)}</g><path d="${fan}" fill="url(#tg${x})"/></g>
  <path d="${fan}" fill="none" stroke="#2c2c2c" stroke-width="1.5"/>${tk}
  <text x="-44" y="18" font-size="13" fill="#bdbdbd">${lt}</text><text x="456" y="18" font-size="13" fill="#bdbdbd" text-anchor="end">${rt}</text>
  <text x="456" y="368" font-size="12" fill="#888" text-anchor="end">cm</text><g transform="${er}">${sm?'':labs()}</g>`};
