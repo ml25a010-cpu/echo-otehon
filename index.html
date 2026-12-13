@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-frgXCqd8EpKfVA+xehPmYwEnVpbE2VEnfPX0VywoU64='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8Bsu8wfg5qUwkYTeXFlFzi/ede70eigqpdapagPL/RA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>エコーお手本</title>
 <style>
@@ -460,7 +460,7 @@ function seen(){
  <path d="${fan}" fill="none" stroke="#e08a00" stroke-width="3"/></g><g id="snl"></g></svg>`;
  const g=$('sng'),els=[...g.querySelectorAll('path,ellipse,circle,rect,line,polygon')];
  const SVGP=g.ownerSVGElement,pt=SVGP.createSVGPoint();
- const anc=dr.L.filter(l=>!/弁/.test(l[0])).map(l=>({t:l[0].split('|')[0],x:l[1],y:l[2],c:snc(l[0])})).filter(a=>a.c);
+ const anc=dr.L.filter(l=>!/弁/.test(l[0])||/肺動脈/.test(l[0])).map(l=>({t:l[0].split('|')[0],x:l[1],y:l[2],c:snc(l[0])})).filter(a=>a.c);
  const info=[];
  for(const el of els){const f=el.getAttribute('fill'),st=el.getAttribute('stroke');
   if(f&&/^rgba\(0,0,0/.test(f)){el.remove();continue}
@@ -469,9 +469,11 @@ function seen(){
   const l=gy(f);if(l===null)continue;let a=0;try{const b=el.getBBox();a=b.width*b.height}catch(e){}
   info.push({el,l,a})}
  const pin=(el,x,y)=>{pt.x=x;pt.y=y;try{return el.isPointInFill(pt)}catch(e){return false}};
- const ref={};let prev=[];
+ const ref={},own=new Map();let prev=[];
+ for(const q of anc)for(let i=info.length-1;i>=0;i--){const o=info[i];if(o.a>600&&pin(o.el,q.x,q.y)){if(!own.has(o))own.set(o,q);break}}
  for(const o of info){
-  let lab=null;if(o.a>600)for(const q of anc)if(pin(o.el,q.x,q.y)){lab=q;break}
+  let lab=own.get(o)||null;
+  if(!lab&&o.a>600)for(const [w,q] of own)if(Math.abs(w.l-o.l)<.2&&pin(o.el,q.x,q.y)){lab=q;break}
   let col,g0;
   if(lab){col=lab.c;g0=ref[lab.t]??(ref[lab.t]=o.l)}
   else if(o.l<.14&&o.a>120){col=flu;g0=o.l}
